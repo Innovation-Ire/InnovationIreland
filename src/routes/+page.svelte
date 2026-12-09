@@ -5,6 +5,7 @@
 	import Cta from '$lib/components/sections/Cta.svelte';
 	import CommunityCards from '$lib/components/CommunityCards.svelte';
 	import EventList from '$lib/components/EventList.svelte';
+	import RecentEvents from '$lib/components/RecentEvents.svelte';
 	import ProjectWall from '$lib/components/ProjectWall.svelte';
 	import PartnerLogos from '$lib/components/PartnerLogos.svelte';
 	import Button from '$lib/components/Button.svelte';
@@ -50,6 +51,8 @@
 			</div>
 		</div>
 		<EventList />
+		<h3 class="sub" use:reveal>Recently</h3>
+		<RecentEvents limit={2} />
 	</div>
 </section>
 
@@ -88,6 +91,11 @@
 <Cta />
 
 <style>
+	.sub {
+		margin: clamp(2.5rem, 5vw, 3.5rem) 0 1.25rem;
+		font-size: var(--fs-h3);
+	}
+
 	.head-side {
 		display: flex;
 		flex-direction: column;

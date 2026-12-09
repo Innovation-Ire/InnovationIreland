@@ -28,8 +28,26 @@ export type PastEvent = {
 	tilt: number;
 };
 
+/* Events that have happened, with a short write-up. Newest first by `date`. */
+export type RecentEvent = {
+	name: string;
+	/** ISO date the event started, used only for sorting */
+	date: string;
+	when: string;
+	venue: string;
+	/** who it was run with; empty string means no partner line */
+	with: string;
+	summary: string;
+	/** optional link to more about it; empty string means none */
+	href: string;
+};
+
 /* Soonest first - this drives which one gets the big featured card. */
 export const upcomingEvents: UpcomingEvent[] = raw.upcomingEvents;
+
+export const recentEvents: RecentEvent[] = [...raw.recentEvents].sort((a, b) =>
+	b.date.localeCompare(a.date)
+);
 
 /* Real photographs from events we've actually run. `photo` must match a key
    in src/lib/data/photos.ts. */

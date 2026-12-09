@@ -1,6 +1,7 @@
 <script lang="ts">
 	import PageHero from '$lib/components/PageHero.svelte';
 	import EventList from '$lib/components/EventList.svelte';
+	import RecentEvents from '$lib/components/RecentEvents.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import Cta from '$lib/components/sections/Cta.svelte';
 	import { pastEvents } from '$lib/data/events';
@@ -28,9 +29,16 @@
 	</div>
 </section>
 
+<section class="section">
+	<div class="wrap">
+		<h2 class="title" use:reveal>What's happened</h2>
+		<RecentEvents />
+	</div>
+</section>
+
 <section class="section tint">
 	<div class="wrap">
-		<h2 class="title" use:reveal>Before this</h2>
+		<h2 class="title" use:reveal>Before that</h2>
 		<ul class="past">
 			{#each pastEvents as ev, i (ev.photo)}
 				<li use:reveal={i}>
