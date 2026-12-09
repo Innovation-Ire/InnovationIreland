@@ -50,9 +50,9 @@ export const proof = [
 ];
 
 export const timeline = [
-	{ step: 'Robotics team shut down', note: 'that was meant to be the end of it' },
+	{ step: 'Robotics team shut down', note: '' },
 	{ step: 'Crossed the road', note: null },
 	{ step: 'Moyne Villa clubhouse', note: 'one room, one plug socket' },
-	{ step: 'Started building', note: 'every single week' },
-	{ step: '100+ young people', note: 'and counting' }
+	{ step: 'Started building', note: 'weekly meetings' },
+	{ step: '100+ young people', note: '' }
 ];

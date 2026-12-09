@@ -1,38 +1,28 @@
 <script lang="ts">
 	import { projects } from '$lib/data/projects';
 	import { photos } from '$lib/data/photos';
-	import { links } from '$lib/data/site';
 	import { reveal, tilt } from '$lib/motion';
 
 	let { limit = undefined }: { limit?: number } = $props();
 
 	const angles = [-2, 1.5, -1, 2.2, -1.6, 1];
 
-	const shown = $derived(limit ? projects.filter((p) => p.photo !== 'empty').slice(0, limit) : projects);
+	const shown = $derived(limit ? projects.slice(0, limit) : projects);
 </script>
 
 <ul class="wall" class:preview={!!limit}>
 	{#each shown as p, i (p.name)}
 		<li class="item" use:reveal={i % 3} style:--a="{angles[i % angles.length]}deg">
-			{#if p.photo === 'empty'}
-				<a class="print empty" href={links.join} use:tilt={8}>
-					<span class="photo slot"><span>This one's yours.</span></span>
-					<span class="builder">{p.builder}</span>
+			<figure class="print" use:tilt={8}>
+				<div class="photo">
+					<img src={photos[p.photo].src} alt={photos[p.photo].alt} loading="lazy" />
+				</div>
+				<figcaption>
+					{#if p.builder}<span class="builder">{p.builder}</span>{/if}
 					<span class="name">{p.name}</span>
-					<span class="line">{p.line}</span>
-				</a>
-			{:else}
-				<figure class="print" use:tilt={8}>
-					<div class="photo">
-						<img src={photos[p.photo].src} alt={photos[p.photo].alt} loading="lazy" />
-					</div>
-					<figcaption>
-						<span class="builder">{p.builder}</span>
-						<span class="name">{p.name}</span>
-						<span class="line">{p.line}</span>
-					</figcaption>
-				</figure>
-			{/if}
+					{#if p.line}<span class="line">{p.line}</span>{/if}
+				</figcaption>
+			</figure>
 		</li>
 	{/each}
 </ul>
@@ -93,8 +83,7 @@
 		object-fit: cover;
 	}
 
-	figcaption,
-	.empty {
+	figcaption {
 		display: flex;
 		flex-direction: column;
 		gap: 0.15rem;
@@ -116,23 +105,6 @@
 	.line {
 		color: var(--ink-2);
 		font-size: 0.95rem;
-	}
-
-	.empty {
-		text-decoration: none;
-	}
-
-	.slot {
-		display: grid;
-		place-items: center;
-		border: 1.5px dashed #bfc5c0;
-		color: var(--ink-3);
-		font-weight: 600;
-	}
-
-	.empty:hover .slot {
-		border-color: var(--green);
-		color: var(--green-ink);
 	}
 
 	@media (max-width: 860px) {

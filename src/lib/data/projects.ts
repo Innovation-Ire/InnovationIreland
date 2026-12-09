@@ -6,7 +6,7 @@ export type Project = {
 	   once we have permission to name people. */
 	builder: string;
 	line: string;
-	photo: keyof typeof photos | 'empty';
+	photo: keyof typeof photos;
 	tilt: number;
 	span?: 'wide' | 'tall';
 };
@@ -30,30 +30,23 @@ export const projects: Project[] = [
 	{
 		name: 'Competition day',
 		builder: 'VEX Robotics',
-		line: 'Robots, pits, and a very long day.',
+		line: 'Our team at the VEX Robotics competition.',
 		photo: 'vexCompetition',
 		tilt: -2,
 		span: 'tall'
 	},
 	{
-		name: 'TECS',
-		builder: 'Awards',
-		line: 'Award winners at TECS.',
+		name: 'TECS award winners',
+		builder: '',
+		line: '',
 		photo: 'tecsAwards',
 		tilt: 1.6
 	},
 	{
-		name: 'Stripe Young Scientist',
+		name: 'Projects at Stripe Young Scientist',
 		builder: 'Exhibition',
-		line: 'Our projects, out in front of judges.',
+		line: '',
 		photo: 'stripeYoungScientist',
 		tilt: -0.6
-	},
-	{
-		name: 'Your project',
-		builder: 'You',
-		line: 'This slot is genuinely empty. Come and fill it.',
-		photo: 'empty',
-		tilt: 0.8
 	}
 ];

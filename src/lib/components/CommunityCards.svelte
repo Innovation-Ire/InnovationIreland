@@ -12,7 +12,7 @@
 				<span class="locator"><IrelandMap mini tone="light" highlight={c.id} /></span>
 				<span class="county">{c.county}</span>
 				<span class="name">{c.name}</span>
-				<span class="blurb">{c.blurb}</span>
+				{#if c.blurb}<span class="blurb">{c.blurb}</span>{/if}
 				{#if c.frequency}<span class="county">{c.frequency}</span>{/if}
 				<span class="go">Join {c.name}</span>
 			</a>
@@ -23,7 +23,7 @@
 			<span class="plus" aria-hidden="true">+</span>
 			<span class="county">Your town</span>
 			<span class="name">Nothing near you?</span>
-			<span class="blurb">You need a room, a night and a couple of people. We'll help with the rest.</span>
+			<span class="blurb">Email us about starting a local group.</span>
 			<span class="go">Start a community</span>
 		</a>
 	</li>

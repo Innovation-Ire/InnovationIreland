@@ -13,13 +13,13 @@
 	<title>Partners - Innovation Ireland</title>
 	<meta
 		name="description"
-		content="Innovation Ireland works with companies and organisations who want the next generation of Irish builders to exist. Rooms, hardware, mentors, hackathon costs."
+		content="Support Innovation Ireland with equipment, venues, mentoring or event funding for young people across Ireland."
 	/>
 </svelte:head>
 
 <PageHero
-	title="Help us build this."
-	lede="Innovation Ireland is run by young people and funded by nobody in particular. We work with companies and organisations who want the next generation of Irish engineers, founders and makers to actually exist."
+	title="Support Innovation Ireland."
+	lede="We’re run by young people across Ireland. Help our local communities and events with equipment, venues, mentoring or funding."
 >
 	<Button href={links.becomePartner} size="lg" variant="secondary">Become a partner</Button>
 	<Button href={links.sponsorship} size="lg" variant="outline" target="_blank" rel="noreferrer">
@@ -30,7 +30,7 @@
 <section class="section tint">
 	<div class="wrap grid">
 		<div use:reveal>
-			<h2>What actually helps</h2>
+				<h2>How you can help</h2>
 			<ol class="asks">
 				{#each partnerAsks as ask, i (ask)}
 					<li><span class="n">{String(i + 1).padStart(2, '0')}</span>{ask}</li>
@@ -50,7 +50,7 @@
 	<div class="wrap">
 		<h2 class="title" use:reveal>Supported by</h2>
 		<PartnerLogos showKind />
-		<p class="note">Real names, real logos. We don't list anyone who hasn't actually said yes.</p>
+
 	</div>
 </section>
 
@@ -108,12 +108,6 @@
 		margin-top: 0.75rem;
 		font-size: 0.9rem;
 		color: var(--ink-3);
-	}
-
-	.note {
-		margin-top: 1.25rem;
-		color: var(--ink-3);
-		font-size: 0.9rem;
 	}
 
 	@media (max-width: 820px) {

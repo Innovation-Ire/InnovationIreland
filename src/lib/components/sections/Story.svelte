@@ -23,9 +23,7 @@
 			</div>
 			<div class="side" use:reveal={1}>
 				<p>
-					One room in the Moyne Villa clubhouse turned into a weekly build night, then a second
-					town, then a hackathon. Now young people run Innovation Ireland communities across the
-					country, and the next one could be yours.
+					From Moyne Villa, we expanded to a second town and ran a hackathon.
 				</p>
 				<Button href="/about" variant="outline">Read the full story</Button>
 			</div>

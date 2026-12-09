@@ -8,13 +8,13 @@
 	<title>Projects - Innovation Ireland</title>
 	<meta
 		name="description"
-		content="A wall of things members of Innovation Ireland have built: robots, apps, games and machines that only work at the right angle."
+		content="Projects and competition results from Innovation Ireland members, including VEX Robotics, SciFest, TECS and Stripe Young Scientist."
 	/>
 </svelte:head>
 
 <PageHero
-	title="People here actually make stuff."
-	lede="Robots, apps, games, machines that only work if you hold them at the right angle. Some of it is genuinely impressive. Some of it is held together with tape. Not everything works, and that's allowed."
+	title="Projects and competition results."
+	lede="Members' work at VEX Robotics, SciFest, TECS and Stripe Young Scientist."
 />
 
 <section class="section">

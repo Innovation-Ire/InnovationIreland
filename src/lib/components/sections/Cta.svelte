@@ -14,10 +14,10 @@
 <section class="cta green" use:scrollProgress>
 	<div class="wrap grid">
 		<div>
-			<h2>Stop scrolling.<br /><span class="accent">Go build something.</span></h2>
+			<h2>Join a community<br /><span class="accent">near you.</span></h2>
 			<p class="lede">
-				Turn up to a community night, bring a friend, or start one in your own town. No experience
-				needed, no fees, no tests at the door.
+				Meet other young people and work on your projects together. Free to join, with no
+				experience needed.
 			</p>
 			<div class="actions">
 				<Button href={links.join} size="lg" variant="secondary">Join a community</Button>
