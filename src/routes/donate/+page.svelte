@@ -71,5 +71,9 @@
 		.grid {
 			grid-template-columns: 1fr;
 		}
+
+		iframe {
+			height: 1600px;
+		}
 	}
 </style>
