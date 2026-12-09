@@ -19,7 +19,7 @@ export const communities: Community[] = [
 		county: 'Co. Galway',
 		frequency: '',
 		/* TODO: replace with a description written by the people who run this group. */
-		blurb: 'A group in the city. Bring a project, or come and find one.',
+		blurb: 'Bring a project, or come and find one.',
 		lat: 53.2707,
 		lon: -9.0568,
 		status: 'live'
@@ -41,7 +41,7 @@ export const communities: Community[] = [
 		county: 'Co. Laois',
 		frequency: '',
 		/* TODO: replace with a description written by the people who run this group. */
-		blurb: 'A group in the midlands.',
+		blurb: '',
 		lat: 53.0344,
 		lon: -7.2998,
 		status: 'live'
@@ -52,7 +52,7 @@ export const communities: Community[] = [
 		county: 'Co. Clare',
 		frequency: '',
 		/* TODO: replace with a description written by the people who run this group. */
-		blurb: 'A group in Ennis, building whatever people turn up with.',
+		blurb: 'Bring a project to work on.',
 		lat: 52.8436,
 		lon: -8.9864,
 		status: 'live'

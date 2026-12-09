@@ -11,8 +11,8 @@
 
 {#if upcomingEvents.length === 0}
 	<div class="empty" use:reveal>
-		<p class="empty-title">Nothing announced just yet.</p>
-		<p>The next one is being planned. Join a community and you'll hear about it first.</p>
+		<p class="empty-title">No upcoming events announced.</p>
+		<p>We're planning the next one. Join a community to hear about it first.</p>
 		<Button href={links.join} variant="outline">Join a community</Button>
 	</div>
 {:else}

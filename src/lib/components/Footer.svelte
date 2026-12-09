@@ -13,7 +13,7 @@
 					<enhanced:img src="$lib/assets/brand/mark.png?w=96;64;32" sizes="32px" alt="" />
 					<span>Innovation Ireland</span>
 				</a>
-				<p>Built by young people, for young people. A nonprofit community of builders across Ireland.</p>
+				<p>A nonprofit community run by young people across Ireland.</p>
 				<a class="email" href={links.contact}>{links.contactEmail}</a>
 			</div>
 
@@ -32,7 +32,7 @@
 						<li><a href={links.join}>Join a community</a></li>
 						<li><a href={links.startCommunity}>Start a community</a></li>
 						<li><a href={links.partner}>Partner with us</a></li>
-						<li><a href={links.donate} target="_blank" rel="noreferrer">Donate</a></li>
+						<li><a href={links.donate}>Donate</a></li>
 					</ul>
 				</div>
 				<div>

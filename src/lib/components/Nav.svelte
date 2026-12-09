@@ -26,7 +26,7 @@
 		</nav>
 
 		<div class="cta">
-			<a class="donate" href={links.donate} target="_blank" rel="noreferrer">Donate</a>
+			<a class="donate" href={links.donate}>Donate</a>
 			<Button href={links.join} size="sm">Join us</Button>
 		</div>
 
@@ -50,7 +50,7 @@
 					{link.label}
 				</a>
 			{/each}
-			<a href={links.donate} target="_blank" rel="noreferrer">Donate</a>
+			<a href={links.donate}>Donate</a>
 			<div class="panel-cta"><Button href={links.join}>Join us</Button></div>
 		</div>
 	</div>

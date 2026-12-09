@@ -12,7 +12,7 @@
 	/>
 </svelte:head>
 
-<PageHero title="Privacy & cookies." lede="Short version: we track anonymised pageviews so we know which parts of the site are actually useful. That's it." />
+<PageHero title="Privacy & cookies." lede="We use anonymised pageviews to understand how people use this site." />
 
 <section class="section privacy">
 	<div class="wrap">
@@ -36,7 +36,7 @@
 
 		<h2>Your choice</h2>
 		<p>
-			Nothing is tracked until you press "Sure" on the small "Can we track cookies?" prompt. If you press "No
+			Nothing is tracked until you press "Allow" on the "Can we use analytics cookies?" prompt. If you press "No
 			thanks", or ignore it, no analytics run and no cookie is set. You can change your mind at
 			any time:
 			<button type="button" class="inline" onclick={openConsent}>open analytics settings</button>.
@@ -55,11 +55,6 @@
 		<p>
 			If you want to know more, or want any data linked to your visit removed, email
 			<a href={links.contact}>{links.contactEmail}</a>.
-		</p>
-
-		<p class="note">
-			We're a small volunteer-run nonprofit, not a law firm. This page is a plain-language
-			description of what actually happens on the site, not formal legal advice.
 		</p>
 		</div>
 	</div>
@@ -94,11 +89,4 @@
 		line-height: 1.6;
 	}
 
-	.note {
-		margin-top: clamp(2rem, 4vw, 3rem);
-		padding-top: 1.25rem;
-		border-top: 1px solid var(--line);
-		color: var(--ink-3);
-		font-size: 0.9rem;
-	}
 </style>

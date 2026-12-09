@@ -13,8 +13,7 @@
 		<h1>Ireland's community for young people who build.</h1>
 
 		<p class="intro">
-			Meet other ambitious young people. Build real things, run projects, go to hackathons, and
-			start something of your own. Free, nonprofit, and run by people your age.
+			Meet other young people, work on projects, go to hackathons or start something of your own.
 		</p>
 
 		<div class="actions">

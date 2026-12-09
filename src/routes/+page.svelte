@@ -28,11 +28,10 @@
 	<div class="wrap">
 		<div class="head">
 			<div use:reveal>
-				<h2>Find your people.</h2>
+				<h2>Local communities.</h2>
 			</div>
 			<p class="lede" use:reveal={1}>
-				Nothing happens in one central office in Dublin. Young people run their own communities
-				where they actually live.
+				Young people run local groups across Ireland.
 			</p>
 		</div>
 		<CommunityCards />
@@ -43,7 +42,7 @@
 	<div class="wrap">
 		<div class="head">
 			<div use:reveal>
-				<h2>Sometimes we put everyone in one room.</h2>
+				<h2>Events.</h2>
 			</div>
 			<div class="head-side" use:reveal={1}>
 				<p class="lede">Hackathons, workshops and build days, open to anyone who wants to make things.</p>
@@ -60,11 +59,11 @@
 	<div class="wrap">
 		<div class="head">
 			<div use:reveal>
-				<h2>People here actually make stuff.</h2>
+				<h2>What our members are building.</h2>
 			</div>
 			<div class="head-side" use:reveal={1}>
 				<p class="lede">
-					Robots, apps, games, and machines that only work if you hold them at the right angle.
+					Projects and competition results from VEX Robotics, SciFest and more.
 				</p>
 				<Button href="/projects" variant="outline">See the projects</Button>
 			</div>
@@ -77,10 +76,10 @@
 	<div class="wrap">
 		<div class="head">
 			<div use:reveal>
-				<h2>Backed by people who want this to exist.</h2>
+				<h2>Our supporters.</h2>
 			</div>
 			<div class="head-side" use:reveal={1}>
-				<p class="lede">Rooms, hardware, mentors and hackathon costs, from organisations who said yes.</p>
+				<p class="lede">Our partners provide venues, equipment, mentoring and event funding.</p>
 				<Button href="/partners" variant="outline">Partner with us</Button>
 			</div>
 		</div>

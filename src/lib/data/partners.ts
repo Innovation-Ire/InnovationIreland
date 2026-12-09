@@ -56,6 +56,6 @@ export const partners: Partner[] = [
 export const partnerAsks = [
 	'A room we can use',
 	'Hardware and tools',
-	'Engineers who’ll talk to teenagers like adults',
+	'Engineers who can mentor members on their projects',
 	'Covering the cost of a hackathon weekend'
 ];

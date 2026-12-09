@@ -25,13 +25,13 @@
 {#if visible}
 	<div class="toast dark" role="region" aria-label="Analytics preference">
 		<p>
-			<strong>Can we track cookies?</strong>
-			It helps us figure out which pages people read and which ones we wrote at 2am.
-			<a href="/privacy">Details</a>
+			<strong>Can we use analytics cookies?</strong>
+			They help us understand which pages people visit.
+			<a href="/privacy">Privacy</a>
 		</p>
 		<div class="actions">
 			<Button size="sm" variant="outline" onclick={() => choose('declined')}>No thanks</Button>
-			<Button size="sm" variant="secondary" onclick={() => choose('accepted')}>Sure</Button>
+			<Button size="sm" variant="secondary" onclick={() => choose('accepted')}>Allow</Button>
 		</div>
 	</div>
 {/if}

@@ -7,14 +7,17 @@
 		photo,
 		sizes,
 		alt = undefined,
-		eager = false
+		position = undefined,
+		priority = false
 	}: {
 		photo: Photo;
 		sizes: string;
 		/* override the photo's own alt text, e.g. "" for purely decorative copies */
 		alt?: string;
-		/* load straight away instead of when scrolled near */
-		eager?: boolean;
+		/* CSS object-position, for photos cropped by their frame */
+		position?: string;
+		/* the main photo at the top of a page: fetch it first instead of lazily */
+		priority?: boolean;
 	} = $props();
 </script>
 
@@ -22,6 +25,8 @@
 	src={photo.src}
 	alt={alt ?? photo.alt}
 	{sizes}
-	loading={eager ? 'eager' : 'lazy'}
+	loading={priority ? 'eager' : 'lazy'}
+	fetchpriority={priority ? 'high' : 'auto'}
 	decoding="async"
+	style={position ? `object-position: ${position}` : undefined}
 />

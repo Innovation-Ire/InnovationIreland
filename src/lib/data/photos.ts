@@ -7,7 +7,7 @@ import type { Picture } from '@sveltejs/enhanced-img';
    <Photo> (src/lib/components/Photo.svelte), never a plain <img>. To add one, drop
    the original into src/lib/assets/photos and add an entry below. */
 
-const files = import.meta.glob<{ default: Picture }>('../assets/photos/*.jpg', {
+const files = import.meta.glob<{ default: Picture }>('../assets/photos/*.{jpg,jpeg}', {
 	eager: true,
 	query: { enhanced: true, w: '1600;1200;800;400' }
 });
@@ -25,6 +25,20 @@ export type Photo = {
 };
 
 export const photos = {
+	hackclubHackathon: {
+		src: pic('hackclub-hackathon.jpeg'),
+		alt: 'Young people working on laptops together at the Innovation Ireland × Hack Club hackathon in PorterShed',
+	},
+	galwayClubEvening: {
+		src: pic('galway-club-evening.jpg'),
+		alt: 'Members gathered around a table of electronics, robots and a laptop at the Galway club meeting',
+		caption: 'Galway club meeting'
+	},
+	elevenlabsHackathon: {
+		src: pic('elevenlabs-hackathon.jpg'),
+		alt: 'A group on stage at the ElevenLabs hackathon in front of ElevenLabs and Innovation Ireland branding',
+		caption: 'prize awarding'
+	},
 	dayOneHeadford: {
 		src: pic('day-one-headford.jpg'),
 		alt: 'A small humanoid robot on a table at the first Headford meeting, with members working behind it',

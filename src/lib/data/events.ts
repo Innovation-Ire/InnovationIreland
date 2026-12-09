@@ -38,6 +38,9 @@ export type RecentEvent = {
 	/** who it was run with; empty string means no partner line */
 	with: string;
 	summary: string;
+	photo?: keyof typeof photos;
+	photoPosition?: string;
+	writeup?: string;
 	/** optional link to more about it; empty string means none */
 	href: string;
 };
@@ -45,7 +48,7 @@ export type RecentEvent = {
 /* Soonest first - this drives which one gets the big featured card. */
 export const upcomingEvents: UpcomingEvent[] = raw.upcomingEvents;
 
-export const recentEvents: RecentEvent[] = [...raw.recentEvents].sort((a, b) =>
+export const recentEvents: RecentEvent[] = [...(raw.recentEvents as RecentEvent[])].sort((a, b) =>
 	b.date.localeCompare(a.date)
 );
 

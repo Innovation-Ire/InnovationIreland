@@ -14,13 +14,13 @@
 	<title>Events - Innovation Ireland</title>
 	<meta
 		name="description"
-		content="Hackathons, workshops and build days that put every young builder in Ireland in the same room."
+		content="Innovation Ireland hackathons, workshops and build days for young people across Ireland."
 	/>
 </svelte:head>
 
 <PageHero
-	title="Sometimes we put everyone in one room."
-	lede="Hackathons, workshops and build days. Everyone who's been quietly making things in their own town, in the same building for a weekend."
+	title="Events."
+	lede="Hackathons, workshops and build days with young people from across Ireland."
 />
 
 <section class="section">
@@ -30,16 +30,16 @@
 	</div>
 </section>
 
-<section class="section">
+<section class="section" id="recent">
 	<div class="wrap">
-		<h2 class="title" use:reveal>What's happened</h2>
+		<h2 class="title" use:reveal>Recent events</h2>
 		<RecentEvents />
 	</div>
 </section>
 
 <section class="section tint">
 	<div class="wrap">
-		<h2 class="title" use:reveal>Before that</h2>
+		<h2 class="title" use:reveal>Earlier events</h2>
 		<ul class="past">
 			{#each pastEvents as ev, i (ev.photo)}
 				<li use:reveal={i}>
@@ -56,13 +56,12 @@
 <section class="section press">
 	<div class="wrap grid">
 		<div use:reveal>
-			<h2>80+ students. One weekend. Real city problems.</h2>
+			<h2>FutureHack: 80+ students, one weekend.</h2>
 			<div class="copy">
 				<p>
-					More than 80 students from across Ireland gathered at Galway's PorterShed for FutureHack, a
-					student-led hackathon challenging young people aged 13 to 19 to develop practical
-					solutions to real city challenges: sustainability, traffic, security, infrastructure and
-					urban planning.
+					More than 80 students aged 13 to 19 from across Ireland came to PorterShed in Galway for
+					FutureHack. At the student-led hackathon, they worked on solutions to city problems:
+					sustainability, traffic, security, infrastructure and urban planning.
 				</p>
 				<p>
 					Founded by Innovation Ireland and led by Johnathan McPhilbin and Lukas Lydon, the winning

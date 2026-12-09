@@ -19,8 +19,8 @@
 </svelte:head>
 
 <PageHero
-	title="Find your people."
-	lede="Innovation Ireland isn't one organisation in Dublin that everyone else has to travel to. Young people run their own communities where they actually live: a room, a night of the week, and whatever everyone's building at the time."
+	title="Local communities."
+	lede="Young people run Innovation Ireland groups in Galway City, Ballina, Laois and Ennis, meeting locally to work on their projects."
 >
 	<Button href={links.join} size="lg" variant="secondary">Join a community</Button>
 	<Button href={links.startCommunity} size="lg" variant="outline">Start one</Button>
@@ -41,12 +41,7 @@
 		<div use:reveal>
 			<h2>Nothing near you? Start one.</h2>
 			<p class="lede">
-				You don't need permission, a budget or a committee. You need a room, a night and a couple
-				of people. We'll help with the rest. We've done it four times now.
-			</p>
-			<p class="how">
-				The button opens an email to the team with a few questions already in it. Fill them in
-				and send it, or write to <a href={links.contact}>{links.contactEmail}</a> yourself.
+				We've helped start four communities. Have a room and a few interested people? Email us for help.
 			</p>
 			<div class="actions">
 				<Button href={links.startCommunity} size="lg">Start a community</Button>
@@ -93,18 +88,6 @@
 
 	.lede {
 		margin-bottom: 1rem;
-	}
-
-	.how {
-		margin-bottom: 2rem;
-		color: var(--ink-3);
-		font-size: 0.95rem;
-		max-width: 52ch;
-	}
-
-	.how a {
-		color: var(--green-ink);
-		font-weight: 600;
 	}
 
 	.actions {

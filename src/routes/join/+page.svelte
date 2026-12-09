@@ -28,7 +28,7 @@
 
 <PageHero
 	title="Join a community."
-	lede="Free, run by people your age, and no experience needed. Tell us a bit about yourself and someone from the team will get back to you by email."
+	lede="Free to join and run by young people. No experience needed. Fill in the form and the team will reply by email."
 />
 
 <section class="section">
@@ -36,21 +36,19 @@
 		<div class="panel">
 			{#if done?.sent}
 				<div class="result" role="status">
-					<h2>You're in{done.name ? `, ${done.name}` : ''}.</h2>
+					<h2>Thanks{done.name ? `, ${done.name}` : ''}.</h2>
 					<p>
-						We've got your details. Someone from the team will email you soon with when and where
-						your nearest community meets.
+						We've received your sign-up. The team will email you soon.
 					</p>
 					<Button href="/events" variant="outline">See what's on</Button>
 				</div>
 			{:else if done && done.fallback}
 				<div class="result" role="status">
-					<h2>One last step.</h2>
+					<h2>Send your details by email.</h2>
 					<p>
-						Tap the button below to send your details to us by email. Everything is filled in
-						already, you just need to press send.
+						Open the prefilled email, check your details and press send.
 					</p>
-					<Button href={done.fallback}>Send my details</Button>
+					<Button href={done.fallback}>Open email</Button>
 					<p class="small">
 						Nothing opened? Email <a href={links.contact}>{links.contactEmail}</a> and tell us your
 						name, age and where you're based.
@@ -155,13 +153,13 @@
 		<aside class="side">
 			<h2>What happens next</h2>
 			<ol>
-				<li><strong>We read it.</strong> Every sign-up goes straight to the team.</li>
-				<li><strong>We email you.</strong> You'll hear when and where your nearest community meets.</li>
-				<li><strong>You turn up.</strong> Bring a laptop if you have one, or just bring yourself.</li>
+				<li><strong>The team reads your sign-up.</strong></li>
+				<li><strong>We email you</strong> with meeting details.</li>
+				<li><strong>Come along.</strong> Bring a laptop if you have one.</li>
 			</ol>
 			<div class="start">
 				<h3>Nothing near you?</h3>
-				<p>Start one. You need a room, a night and a couple of people. We'll help with the rest.</p>
+				<p>Get in touch about starting a group in your town.</p>
 				<Button href={links.startCommunity} variant="outline">Start a community</Button>
 			</div>
 		</aside>
