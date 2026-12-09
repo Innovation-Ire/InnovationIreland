@@ -13,7 +13,7 @@
 					<img src="/img/brand/mark.png" alt="" width="32" height="32" />
 					<span>Innovation Ireland</span>
 				</a>
-				<p>Built by young people, for young people. A nonprofit community of builders across Ireland.</p>
+				<p>A nonprofit community run by young people across Ireland.</p>
 				<a class="email" href={links.contact}>{links.contactEmail}</a>
 			</div>
 

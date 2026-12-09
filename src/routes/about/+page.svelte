@@ -17,8 +17,8 @@
 </svelte:head>
 
 <PageHero
-	title="We weren't supposed to start this."
-	lede="Innovation Ireland is a nonprofit community for ambitious young people across Ireland who want to build things. It started with a room we had to ask for."
+	title="How we started."
+	lede="Innovation Ireland is a nonprofit community for young people across Ireland who want to build things."
 />
 
 <section class="section story">
@@ -30,8 +30,8 @@
 				We asked the local football club if we could use their clubhouse, brought our projects with
 				us and started meeting every week.
 			</p>
-			<p>That little group in Headford became Innovation Ireland.</p>
-			<p class="beat">Now we're building communities across the country.</p>
+			<p>That group in Headford became Innovation Ireland.</p>
+			<p class="beat">We now run communities across Ireland.</p>
 		</div>
 
 		<div class="timeline" use:scrollProgress>
@@ -69,17 +69,15 @@
 	<div class="wrap">
 		<ScrollText
 			tag="h2"
-			text="You don't need to be good at tech. You just need to want to make something."
+			text="No experience needed."
 		/>
 		<div class="cols">
 			<p use:reveal>
-				Some people here have been building since they were ten. Some turned up having never written
-				a line of code and spent the first night asking what everyone else was doing. Both are
-				completely normal.
+				Some members have been building since they were ten. Others had never written code and
+				spent their first night asking about everyone's projects.
 			</p>
 			<p use:reveal={1}>
-				Nobody tests you at the door. You show up, you get shown how things work, and fairly soon
-				you're the one showing somebody else. Everyone is figuring it out.
+				Other members will show you how things work. As you learn, you can help someone else.
 			</p>
 		</div>
 	</div>

@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { recentEvents } from '$lib/data/events';
+	import { photos } from '$lib/data/photos';
+	import Button from './Button.svelte';
 	import { reveal } from '$lib/motion';
 
 	let { limit = undefined }: { limit?: number } = $props();
@@ -10,13 +12,20 @@
 <ol class="recent">
 	{#each shown as ev, i (ev.name + ev.date)}
 		<li use:reveal={i}>
-			<span class="done">Happened</span>
+			{#if ev.photo}
+				<img class="event-photo" src={photos[ev.photo].src} alt={photos[ev.photo].alt}
+					style:object-position={ev.photoPosition ?? 'center'} loading="lazy" />
+			{/if}
+			<span class="done">Past event</span>
 			<p class="when">{ev.when}</p>
 			<h3>{ev.name}</h3>
 			<p class="meta">{ev.venue}{ev.with ? ` · with ${ev.with}` : ''}</p>
 			<p class="summary">{ev.summary}</p>
+			{#if ev.writeup}
+				<div class="writeup"><Button href={ev.writeup} variant="outline" size="sm">Read the full write-up</Button></div>
+			{/if}
 			{#if ev.href}
-				<a class="more" href={ev.href} target="_blank" rel="noreferrer">More about it</a>
+				<a class="more" href={ev.href} target="_blank" rel="noreferrer">Event details</a>
 			{/if}
 		</li>
 	{/each}
@@ -40,6 +49,18 @@
 	}
 
 	/* a stamped "done" mark, like on a used ticket */
+	.event-photo {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--radius);
+		margin: 0 0 1rem;
+	}
+
+	.writeup {
+		margin-top: 1.25rem;
+	}
+
 	.done {
 		position: absolute;
 		top: 1.1rem;
@@ -47,6 +68,7 @@
 		padding: 0.15rem 0.5rem;
 		border: 2px solid var(--green);
 		border-radius: 6px;
+		background: #fff;
 		color: var(--green-ink);
 		font-size: 0.7rem;
 		font-weight: 800;

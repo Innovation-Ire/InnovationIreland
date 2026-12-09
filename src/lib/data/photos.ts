@@ -8,6 +8,20 @@ export type Photo = {
 };
 
 export const photos = {
+	hackclubHackathon: {
+		src: '/img/hackclub-hackathon.jpeg',
+		alt: 'Young people working on laptops together at the Innovation Ireland × Hack Club hackathon in PorterShed',
+	},
+	galwayClubEvening: {
+		src: '/img/galway-club-evening.jpg',
+		alt: 'Members gathered around a table of electronics, robots and a laptop at the Galway club meeting',
+		caption: 'Galway club meeting'
+	},
+	elevenlabsHackathon: {
+		src: '/img/elevenlabs-hackathon.jpg',
+		alt: 'A group on stage at the ElevenLabs hackathon in front of ElevenLabs and Innovation Ireland branding',
+		caption: 'prize awarding'
+	},
 	dayOneHeadford: {
 		src: '/img/day-one-headford.jpg',
 		alt: 'A small humanoid robot on a table at the first Headford meeting, with members working behind it',

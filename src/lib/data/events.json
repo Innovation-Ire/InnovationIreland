@@ -2,13 +2,14 @@
 	"upcomingEvents": [],
 	"recentEvents": [
 		{
-			"name": "Expedition",
-			"date": "2026-12-04",
-			"when": "4-6 December 2026",
+			"name": "Innovation Ireland × Hack Club Hackathon",
+			"date": "2026-12-05",
+			"when": "5 & 6 December 2026",
 			"venue": "PorterShed, Galway",
 			"with": "Hack Club",
-			"summary": "A free overnight hackathon for 13 to 18 year olds. Teenagers from around the world came to Galway to build alongside students from across Ireland.",
-			"href": "https://expedition.hackclub.com/"
+			"photo": "hackclubHackathon",
+			"summary": "A free overnight hackathon for ages 13 to 18, run as part of Expedition. No experience needed.",
+			"href": "https://expedition.hackclub.com/ireland"
 		},
 		{
 			"name": "Innovation Ireland x ElevenLabs Hackathon",
@@ -16,7 +17,9 @@
 			"when": "Saturday 21 November 2026",
 			"venue": "PorterShed, Galway",
 			"with": "ElevenLabs, IdeasLab and PorterShed",
-			"summary": "A day of building for under-19s around one question: how can technology make life better for young people? First place went to NEXT STEP, a tool that helps 16 year olds figure out subjects, courses and careers.",
+			"summary": "Daniel Hyland and Cahal David won with StudyBuddy, a study platform that generates custom AI videos. Other projects included a language filter for online games and voice recognition software for finding jobs and college courses.",
+			"photo": "elevenlabsHackathon",
+			"writeup": "/news/elevenlabs-hackathon",
 			"href": ""
 		},
 		{
@@ -26,6 +29,8 @@
 			"venue": "PorterShed, Galway",
 			"with": "",
 			"summary": "An evening for secondary school students to bring a project, start a new one or find people to build with, with workshops on pitching and demos.",
+			"photo": "galwayClubEvening",
+			"photoPosition": "center top",
 			"href": ""
 		}
 	],
