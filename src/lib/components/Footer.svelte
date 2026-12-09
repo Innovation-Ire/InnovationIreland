@@ -1,176 +1,156 @@
 <script lang="ts">
-	import HandNote from './art/HandNote.svelte';
 	import { nav, links } from '$lib/data/site';
+	import { openConsent } from '$lib/analytics';
 
-	const footerLinks: { label: string; href: string; external?: boolean }[] = [
-		...nav,
-		{ label: 'Donate', href: links.donate, external: true },
-		{ label: 'Contact', href: links.contact },
-		{ label: 'Privacy', href: '/privacy' }
-	];
 	const year = new Date().getFullYear();
 </script>
 
-<footer class="footer" id="footer">
-	<div class="shell">
+<footer class="footer dark">
+	<div class="wrap">
 		<div class="top">
 			<div class="brand">
-				<img class="mark" src="/img/brand/mark.png" alt="" />
-				<p class="wordmark">Innovation Ireland</p>
-				<p class="tagline">Built by young people, for young people.</p>
+				<a class="logo" href="/">
+					<img src="/img/brand/mark.png" alt="" width="32" height="32" />
+					<span>Innovation Ireland</span>
+				</a>
+				<p>Built by young people, for young people. A nonprofit community of builders across Ireland.</p>
+				<a class="email" href={links.contact}>{links.contactEmail}</a>
 			</div>
 
-			<nav aria-label="Footer">
-				<ul>
-					{#each footerLinks as link (link.href + link.label)}
-						<li>
-							<a
-								href={link.href}
-								class:donate={link.external}
-								target={link.external ? '_blank' : undefined}
-								rel={link.external ? 'noreferrer' : undefined}
-								aria-label={link.external ? `${link.label}, opens in a new tab` : undefined}
-							>
-								{link.label}
-							</a>
-						</li>
-					{/each}
-				</ul>
-			</nav>
+			<div class="cols">
+				<div>
+					<h2>Explore</h2>
+					<ul>
+						{#each nav as link (link.href)}
+							<li><a href={link.href}>{link.label}</a></li>
+						{/each}
+					</ul>
+				</div>
+				<div>
+					<h2>Get involved</h2>
+					<ul>
+						<li><a href={links.join}>Join a community</a></li>
+						<li><a href={links.startCommunity}>Start a community</a></li>
+						<li><a href={links.partner}>Partner with us</a></li>
+						<li><a href={links.donate} target="_blank" rel="noreferrer">Donate</a></li>
+					</ul>
+				</div>
+				<div>
+					<h2>Site</h2>
+					<ul>
+						<li><a href="/privacy">Privacy</a></li>
+						<li><button type="button" onclick={openConsent}>Analytics settings</button></li>
+						<li><a href={links.contact}>Contact</a></li>
+					</ul>
+				</div>
+			</div>
 		</div>
 
 		<div class="bottom">
-			<p class="mono-label">
-				Innovation Ireland · Nonprofit · Headford, Co. Galway · {year}
-			</p>
-			<p class="mono-label">
-				<!-- TODO: socials and charity/CLG registration details -->
-				<a class="email" href={links.contact}>{links.contactEmail}</a>
-			</p>
-			<p class="sign">
-				<HandNote rotate={-2.5} size="1rem">made on a Tuesday night</HandNote>
-			</p>
+			<span>© {year} Innovation Ireland</span>
+			<span>Nonprofit · Headford, Co. Galway</span>
 		</div>
 	</div>
 </footer>
 
 <style>
 	.footer {
-		background: var(--cream);
-		padding-block: clamp(1.25rem, 2.5vw, 1.75rem) 1.1rem;
+		padding-top: clamp(4rem, 8vw, 6rem);
 	}
 
 	.top {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		gap: clamp(1.5rem, 4vw, 3.5rem);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+		gap: 3rem;
+	}
+
+	.logo {
+		display: inline-flex;
 		align-items: center;
-	}
-
-	.brand {
-		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
-		column-gap: 0.6rem;
-		row-gap: 0.15rem;
-	}
-
-	.mark {
-		display: block;
-		height: 1.4rem;
-		width: auto;
-	}
-
-	.wordmark {
-		font-family: var(--display);
-		font-weight: 900;
-		text-transform: uppercase;
-		letter-spacing: -0.02em;
-		line-height: 1;
-		font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.25rem);
-		margin: 0;
-	}
-
-	.tagline {
-		font-size: 0.9rem;
-		margin: 0;
-		max-width: 30ch;
-		color: rgba(16, 31, 48, 0.6);
-	}
-
-	nav ul {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		gap: 0.3rem 1.3rem;
-	}
-
-	nav a {
-		font-family: var(--display);
-		font-weight: 700;
-		text-transform: uppercase;
-		font-size: 0.78rem;
-		letter-spacing: 0.03em;
+		gap: 0.65rem;
+		font-weight: 800;
+		font-size: 1.15rem;
+		letter-spacing: -0.03em;
 		text-decoration: none;
-		border-bottom: 2px solid transparent;
-		transition: border-color 0.18s ease;
-		white-space: nowrap;
+		margin-bottom: 1rem;
 	}
 
-	nav a:hover,
-	nav a.donate {
-		border-bottom-color: var(--orange);
+	.logo img {
+		border-radius: 8px;
 	}
 
-	.bottom {
-		margin-top: clamp(0.85rem, 1.8vw, 1.25rem);
-		border-top: 2px solid var(--rule);
-		padding-top: 0.65rem;
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.3rem 1.4rem;
-		color: rgba(16, 31, 48, 0.6);
-	}
-
-	.bottom p {
-		margin: 0;
+	.brand p {
+		color: var(--on-dark-2);
+		max-width: 34ch;
 	}
 
 	.email {
+		color: #fff;
 		text-decoration: none;
-		border-bottom: 2px solid transparent;
-		transition: border-color 0.18s ease;
+		font-weight: 600;
 	}
 
 	.email:hover {
-		border-bottom-color: var(--orange);
+		text-decoration: underline;
 	}
 
-	.sign :global(.note) {
-		font-size: 1rem !important;
+	.cols {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2rem;
 	}
 
-	.sign {
-		margin-left: auto !important;
+	h2 {
+		font-size: 0.95rem;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		color: #fff;
+		margin-bottom: 1rem;
 	}
 
-	@media (max-width: 700px) {
+	li + li {
+		margin-top: 0.55rem;
+	}
+
+	li a,
+	li button {
+		color: var(--on-dark);
+		text-decoration: none;
+		background: none;
+		border: 0;
+		padding: 0;
+		cursor: pointer;
+		opacity: 0.85;
+		font-size: 0.95rem;
+	}
+
+	li a:hover,
+	li button:hover {
+		opacity: 1;
+		color: #fff;
+	}
+
+	.bottom {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem 2rem;
+		margin-top: clamp(3rem, 6vw, 4.5rem);
+		padding-block: 1.5rem;
+		border-top: 1px solid var(--dark-line);
+		font-size: 0.85rem;
+		color: var(--on-dark-2);
+	}
+
+	@media (max-width: 820px) {
 		.top {
 			grid-template-columns: 1fr;
-			align-items: start;
 		}
+	}
 
-		nav ul {
-			justify-content: flex-start;
-		}
-
-		nav a {
-			font-size: 0.85rem;
-		}
-
-		.sign {
-			margin-left: 0 !important;
+	@media (max-width: 520px) {
+		.cols {
+			grid-template-columns: 1fr 1fr;
 		}
 	}
 </style>

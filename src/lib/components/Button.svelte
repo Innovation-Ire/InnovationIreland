@@ -1,11 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	/* Flat rectangular buttons. No shadow, no rounded corners, no gradient.
-	   Their one move: a solid-colour square block travels through the button
-	   on hover, and the letters it crosses swap to a second, high-contrast
-	   colour for as long as the square sits under them - a real colour
-	   change, not a blend trick, so it reads clearly on every background. */
 	let {
 		href = undefined,
 		variant = 'primary',
@@ -16,7 +11,7 @@
 		...rest
 	}: {
 		href?: string;
-		variant?: 'primary' | 'secondary' | 'ghost' | 'orange';
+		variant?: 'primary' | 'secondary' | 'outline';
 		size?: 'sm' | 'md' | 'lg';
 		type?: 'button' | 'submit';
 		onclick?: (event: MouseEvent) => void;
@@ -26,144 +21,125 @@
 </script>
 
 {#if href}
-	<a class="btn" data-variant={variant} data-size={size} {href} {onclick} {...rest}>
-		<span class="chunk" aria-hidden="true"></span>
-		<span class="label">{@render children()}</span>
-		<span class="label label-over" aria-hidden="true">{@render children()}</span>
-	</a>
+	<a class="btn {variant} {size}" {href} {onclick} {...rest}>{@render children()}</a>
 {:else}
-	<button class="btn" data-variant={variant} data-size={size} {type} {onclick} {...rest}>
-		<span class="chunk" aria-hidden="true"></span>
-		<span class="label">{@render children()}</span>
-		<span class="label label-over" aria-hidden="true">{@render children()}</span>
-	</button>
+	<button class="btn {variant} {size}" {type} {onclick} {...rest}>{@render children()}</button>
 {/if}
 
 <style>
+	/* Notra UI depth styling (ui.usenotra.com/components/button: gradient face,
+	   top highlight, squircle corners) on a thick silicone key. --lift is the
+	   visible edge under the face; pressing squashes the key down into it and
+	   it springs back on release. */
 	.btn {
-		/* size */
-		--chunk: 2.4em;
-		/* colour: the travelling square, and what the letters under it turn */
-		--chunk-bg: var(--orange);
-		--chunk-text: var(--navy);
-
+		--face-top: #fff;
+		--face-bottom: #f1f2f0;
+		--edge: #c9cec8;
+		--ink-on: var(--ink);
+		--lift: 4px;
 		position: relative;
-		overflow: hidden;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		font-family: var(--display);
-		font-weight: 800;
-		text-transform: uppercase;
-		letter-spacing: 0.01em;
+		gap: 0.5rem;
+		margin-bottom: var(--lift);
+		border: 1px solid rgba(0, 0, 0, 0.08);
+		border-radius: 1.1rem;
+		color: var(--ink-on);
+		background: linear-gradient(to bottom, var(--face-top), var(--face-bottom));
+		box-shadow:
+			inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+			inset 0 -2px 3px rgba(0, 0, 0, 0.08),
+			0 var(--lift) 0 var(--edge),
+			0 calc(var(--lift) + 3px) 10px -2px rgba(0, 0, 0, 0.22);
+		font-family: var(--sans);
+		font-weight: 600;
+		line-height: 1;
 		text-decoration: none;
-		border: 2.5px solid var(--navy);
-		border-radius: 0;
-		padding-block: 0.72em;
+		white-space: nowrap;
 		cursor: pointer;
-		background: var(--paper);
-		color: var(--navy);
-		transition: background-color 0.15s ease;
-		text-align: center;
+		user-select: none;
+		-webkit-tap-highlight-color: transparent;
+		transition:
+			transform 0.45s cubic-bezier(0.34, 1.8, 0.5, 1),
+			box-shadow 0.45s cubic-bezier(0.34, 1.8, 0.5, 1),
+			filter 0.2s;
+	}
+
+	.btn:hover {
+		filter: brightness(1.04);
+		transform: translateY(-1px);
+		box-shadow:
+			inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+			inset 0 -2px 3px rgba(0, 0, 0, 0.08),
+			0 calc(var(--lift) + 1px) 0 var(--edge),
+			0 calc(var(--lift) + 5px) 14px -2px rgba(0, 0, 0, 0.24);
 	}
 
 	.btn:active {
-		translate: 0 1px;
+		transform: translateY(calc(var(--lift) - 1px)) scale(1.015, 0.96);
+		box-shadow:
+			inset 0 2px 5px rgba(0, 0, 0, 0.18),
+			inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+			0 1px 0 var(--edge),
+			0 2px 4px -1px rgba(0, 0, 0, 0.2);
+		transition-duration: 0.08s;
+		transition-timing-function: ease-out;
 	}
 
-	.label {
-		position: relative;
-		padding-inline: calc(var(--chunk) + 0.7em);
-		white-space: nowrap;
+	.sm {
+		--lift: 3px;
+		height: 2.1rem;
+		padding: 0 0.9rem;
+		font-size: 0.875rem;
+		border-radius: 0.9rem;
 	}
 
-	/* the second copy of the text: pinned exactly over the first, in the
-	   "under the square" colour, revealed only through the square's clip */
-	.label-over {
-		position: absolute;
-		inset: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		color: var(--chunk-text);
-		clip-path: inset(0 calc(100% - var(--chunk)) 0 0);
-		transition: clip-path 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+	.md {
+		height: 2.6rem;
+		padding: 0 1.25rem;
+		font-size: 0.95rem;
 	}
 
-	/* the square itself: flush left at rest, flush right on hover */
-	.chunk {
-		position: absolute;
-		inset-block: 0;
-		left: 0;
-		width: var(--chunk);
-		background: var(--chunk-bg);
-		transition: left 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
-		pointer-events: none;
+	.lg {
+		--lift: 5px;
+		height: 3.1rem;
+		padding: 0 1.65rem;
+		font-size: 1rem;
+		border-radius: 1.3rem;
 	}
 
-	.btn:hover .chunk {
-		left: calc(100% - var(--chunk));
+	.primary {
+		--face-top: color-mix(in oklab, var(--green), white 6%);
+		--face-bottom: color-mix(in oklab, var(--green), black 12%);
+		--edge: color-mix(in oklab, var(--green), black 45%);
+		--ink-on: #fff;
+		border-color: color-mix(in oklab, var(--green), black 25%);
+		text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
 	}
 
-	.btn:hover .label-over {
-		clip-path: inset(0 0 0 calc(100% - var(--chunk)));
+	.secondary {
+		--face-top: #3a3e3a;
+		--face-bottom: var(--ink);
+		--edge: #000;
+		--ink-on: #fff;
+		border-color: #000;
 	}
 
-	[data-variant='primary'] {
-		background: var(--green);
-		color: var(--paper);
-		--chunk-bg: var(--orange);
-		--chunk-text: var(--navy);
+	/* on dark or green backgrounds */
+	:global(:is(.dark, .green)) .secondary {
+		--face-top: #fff;
+		--face-bottom: #e8ebe7;
+		--edge: rgba(0, 0, 0, 0.35);
+		--ink-on: var(--ink);
+		border-color: rgba(0, 0, 0, 0.1);
 	}
 
-	[data-variant='orange'] {
-		background: var(--orange);
-		color: var(--navy);
-		--chunk-bg: var(--navy);
-		--chunk-text: var(--paper);
-	}
-
-	[data-variant='secondary'] {
-		background: transparent;
-		--chunk-bg: var(--green);
-		--chunk-text: var(--paper);
-	}
-
-	[data-variant='ghost'] {
-		border-color: currentColor;
-		background: transparent;
-		--chunk-bg: var(--green);
-		--chunk-text: var(--paper);
-	}
-
-	[data-variant='ghost']:hover {
-		background: rgba(16, 31, 48, 0.07);
-	}
-
-	[data-size='sm'] {
-		--chunk: 1.9em;
-		font-size: 0.8rem;
-		padding-block: 0.55em;
-	}
-
-	[data-size='lg'] {
-		--chunk: 2.75em;
-		font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3rem);
-		padding-block: 0.8em;
-	}
-
-	:global(.on-navy) .btn {
-		border-color: var(--cream);
-	}
-
-	:global(.on-navy) [data-variant='secondary'],
-	:global(.on-navy) [data-variant='ghost'] {
-		color: var(--cream);
-		--chunk-bg: var(--orange);
-		--chunk-text: var(--navy);
-	}
-
-	:global(.on-navy) [data-variant='ghost']:hover {
-		background: rgba(247, 241, 228, 0.1);
+	:global(:is(.dark, .green)) .outline {
+		--face-top: rgba(255, 255, 255, 0.16);
+		--face-bottom: rgba(255, 255, 255, 0.06);
+		--edge: rgba(0, 0, 0, 0.28);
+		--ink-on: #fff;
+		border-color: rgba(255, 255, 255, 0.22);
 	}
 </style>

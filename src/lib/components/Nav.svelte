@@ -1,40 +1,32 @@
 <script lang="ts">
-	import { slide } from 'svelte/transition';
 	import { page } from '$app/state';
 	import Button from './Button.svelte';
 	import { nav, links } from '$lib/data/site';
 
 	let open = $state(false);
+	$effect(() => {
+		page.url.pathname;
+		open = false;
+	});
 </script>
 
 <header class="nav">
-	<div class="shell bar">
-		<a class="wordmark" href="/" onclick={() => (open = false)}>
-			<span class="star"><img src="/img/brand/mark.png" alt="" /></span>
-			<span class="name"><span>Innovation</span> <span>Ireland</span></span>
+	<div class="wrap bar">
+		<a class="brand" href="/">
+			<img src="/img/brand/mark.png" alt="" width="28" height="28" />
+			<span>Innovation Ireland</span>
 		</a>
 
-		<nav class="links" aria-label="Sections">
+		<nav class="links" aria-label="Main">
 			{#each nav as link (link.href)}
-				<a
-					href={link.href}
-					aria-current={page.url.pathname === link.href ? 'page' : undefined}
-				>
+				<a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>
 					{link.label}
 				</a>
 			{/each}
 		</nav>
 
 		<div class="cta">
-			<a
-				class="donate"
-				href={links.donate}
-				target="_blank"
-				rel="noreferrer"
-				aria-label="Donate, opens in a new tab"
-			>
-				Donate
-			</a>
+			<a class="donate" href={links.donate} target="_blank" rel="noreferrer">Donate</a>
 			<Button href={links.join} size="sm">Join us</Button>
 		</div>
 
@@ -42,196 +34,185 @@
 			class="burger"
 			aria-expanded={open}
 			aria-controls="mobile-nav"
+			aria-label={open ? 'Close menu' : 'Open menu'}
 			onclick={() => (open = !open)}
 		>
-			<span class="mono-label">{open ? 'Close' : 'Menu'}</span>
-			<svg viewBox="0 0 34 24" aria-hidden="true" focusable="false">
-				<path d="M3 5 C 12 3, 23 7, 31 4" />
-				<path d="M4 12.5 C 13 10, 24 14, 30 11.5" />
-				<path d="M3 20 C 12 17.5, 23 21.5, 31 19" />
-			</svg>
+			<span></span>
+			<span></span>
 		</button>
 	</div>
 
-	{#if open}
-		<div id="mobile-nav" class="panel" transition:slide={{ duration: 220 }}>
-			<div class="shell">
-				{#each nav as link (link.href)}
-					<a
-						href={link.href}
-						aria-current={page.url.pathname === link.href ? 'page' : undefined}
-						onclick={() => (open = false)}
-					>
-						{link.label}
-					</a>
-				{/each}
-				<a
-					class="donate"
-					href={links.donate}
-					target="_blank"
-					rel="noreferrer"
-					aria-label="Donate, opens in a new tab"
-					onclick={() => (open = false)}
-				>
-					Donate
+	<div id="mobile-nav" class="panel" class:open inert={!open}>
+		<div class="wrap">
+			{#each nav as link (link.href)}
+				<a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>
+					{link.label}
 				</a>
-				<Button href={links.join} onclick={() => (open = false)}>Join us</Button>
-			</div>
+			{/each}
+			<a href={links.donate} target="_blank" rel="noreferrer">Donate</a>
+			<div class="panel-cta"><Button href={links.join}>Join us</Button></div>
 		</div>
-	{/if}
+	</div>
 </header>
 
 <style>
 	.nav {
-		position: sticky;
-		top: 0;
-		z-index: 60;
-		background: var(--cream);
-		border-bottom: 2.5px solid var(--navy);
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 50;
+		background: #fff;
+		color: var(--ink);
+		border-bottom: 1px solid var(--line);
 	}
 
 	.bar {
 		display: flex;
 		align-items: center;
-		gap: 1.5rem;
-		min-height: 4.1rem;
+		gap: 2rem;
+		height: 68px;
 	}
 
-	.wordmark {
-		font-family: var(--display);
-		font-weight: 900;
-		text-transform: uppercase;
-		letter-spacing: -0.03em;
-		font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.35rem);
-		line-height: 1;
-		text-decoration: none;
+	.brand {
 		display: flex;
 		align-items: center;
-		gap: 0.45rem;
-		margin-right: auto;
+		gap: 0.6rem;
+		font-weight: 800;
+		font-size: 1.05rem;
+		letter-spacing: -0.03em;
+		text-decoration: none;
+		white-space: nowrap;
 	}
 
-	.star {
-		display: block;
-		flex: none;
-		height: 1.6rem;
-		transition: transform 0.4s ease;
-	}
-
-	.star img {
-		display: block;
-		height: 100%;
-		width: auto;
-	}
-
-	.wordmark:hover .star {
-		transform: rotate(90deg) scale(1.15);
+	.brand img {
+		width: 28px;
+		height: 28px;
+		border-radius: 7px;
 	}
 
 	.links {
 		display: flex;
-		gap: clamp(0.9rem, 1.6vw, 1.9rem);
+		gap: 0.25rem;
+		margin-left: auto;
 	}
 
 	.links a {
-		font-family: var(--display);
-		font-weight: 700;
-		font-size: 0.78rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
+		padding: 0.45rem 0.75rem;
+		font-size: 0.95rem;
+		font-weight: 500;
 		text-decoration: none;
-		padding-block: 0.4rem;
-		border-bottom: 2.5px solid transparent;
-		transition: border-color 0.18s ease;
+		color: var(--ink-2);
+		transition: color 0.15s;
 	}
 
 	.links a:hover {
-		border-bottom-color: var(--green);
+		color: var(--ink);
+	}
+
+	.links a[aria-current='page'] {
+		color: var(--green-ink);
+		font-weight: 600;
 	}
 
 	.cta {
 		display: flex;
 		align-items: center;
-		gap: 0.95rem;
+		gap: 1rem;
 	}
 
-	.cta .donate {
-		font-family: var(--display);
-		font-weight: 800;
-		font-size: 0.78rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
+	.donate {
+		font-size: 0.95rem;
+		font-weight: 500;
 		text-decoration: none;
-		padding-block: 0.4rem;
-		border-bottom: 2.5px solid var(--orange);
+		color: var(--ink-2);
+	}
+
+	.donate:hover {
+		color: var(--ink);
 	}
 
 	.burger {
 		display: none;
-		align-items: center;
-		gap: 0.5rem;
-		background: none;
+		margin-left: auto;
+		width: 44px;
+		height: 44px;
 		border: 0;
-		padding: 0.4rem 0;
+		background: none;
 		cursor: pointer;
+		position: relative;
 	}
 
-	.burger svg {
-		width: 1.9rem;
-		fill: none;
-		stroke: var(--navy);
-		stroke-width: 2.6;
-		stroke-linecap: round;
+	.burger span {
+		position: absolute;
+		left: 12px;
+		right: 12px;
+		height: 1.5px;
+		background: currentColor;
+		transition:
+			transform 0.3s var(--ease),
+			top 0.3s var(--ease);
 	}
 
-	.panel a {
-		display: block;
-		font-family: var(--display);
-		font-weight: 800;
-		text-transform: uppercase;
-		font-size: 1.6rem;
-		text-decoration: none;
-		padding-block: 0.55rem;
-		border-bottom: 2px solid var(--rule);
+	.burger span:first-child {
+		top: 18px;
 	}
 
-	.panel .shell {
-		padding-block: 1.1rem 1.8rem;
-		display: grid;
-		gap: 0.2rem;
+	.burger span:last-child {
+		top: 25px;
 	}
 
-	.panel a.donate {
-		border-bottom-color: var(--orange);
+	.burger[aria-expanded='true'] span:first-child {
+		top: 21.5px;
+		transform: rotate(45deg);
 	}
 
-	.panel :global(.btn) {
-		margin-top: 1.1rem;
-		justify-self: start;
+	.burger[aria-expanded='true'] span:last-child {
+		top: 21.5px;
+		transform: rotate(-45deg);
 	}
 
-	/* Donate sits with Join us, so the bar runs out of room sooner than
-	   the old link row. Collapse to the menu before the wordmark wraps. */
-	@media (max-width: 1120px) {
+	.panel {
+		display: none;
+	}
+
+	@media (max-width: 920px) {
 		.links,
 		.cta {
 			display: none;
 		}
 
 		.burger {
-			display: flex;
+			display: block;
 		}
-	}
 
-	.name {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0 0.28em;
-	}
+		.panel {
+			display: grid;
+			grid-template-rows: 0fr;
+			background: #fff;
+			color: var(--ink);
+			transition: grid-template-rows 0.35s var(--ease);
+		}
 
-	@media (max-width: 380px) {
-		.name {
-			max-width: 6.5em;
+		.panel.open {
+			grid-template-rows: 1fr;
+			border-top: 1px solid var(--line);
+		}
+
+		.panel > .wrap {
+			overflow: hidden;
+		}
+
+		.panel a:not(:global(.btn)) {
+			display: block;
+			padding: 0.9rem 0;
+			border-bottom: 1px solid var(--line);
+			font-size: 1.15rem;
+			font-weight: 600;
+			letter-spacing: -0.02em;
+			text-decoration: none;
+		}
+
+		.panel-cta {
+			padding: 1.25rem 0 1.5rem;
 		}
 	}
 </style>

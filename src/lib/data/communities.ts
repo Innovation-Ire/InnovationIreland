@@ -6,13 +6,9 @@ export type Community = {
 	   its own schedule, rather than claiming "weekly" for all of them */
 	frequency: string;
 	blurb: string;
-	/* position on the IrelandSketch viewBox, as a percentage.
-	   Derived from real coordinates, then left alone - the map is a drawing,
-	   not a geographic UI, so don't "correct" these by eye. */
-	x: number;
-	y: number;
-	/* which side of the marker its handwritten label sits on */
-	label: 'left' | 'right' | 'above' | 'below';
+	/* real coordinates, used to place the community on the 3D map */
+	lat: number;
+	lon: number;
 	status: 'live' | 'soon';
 };
 
@@ -24,9 +20,8 @@ export const communities: Community[] = [
 		frequency: '',
 		/* TODO: replace with a description written by the people who run this group. */
 		blurb: 'A group in the city. Bring a project, or come and find one.',
-		x: 30.8,
-		y: 52.9,
-		label: 'left',
+		lat: 53.2707,
+		lon: -9.0568,
 		status: 'live'
 	},
 	{
@@ -36,9 +31,8 @@ export const communities: Community[] = [
 		frequency: '',
 		/* TODO: replace with a description written by the people who run this group. */
 		blurb: 'Student-run build nights in north Mayo.',
-		x: 29,
-		y: 34.4,
-		label: 'above',
+		lat: 54.1149,
+		lon: -9.155,
 		status: 'live'
 	},
 	{
@@ -48,9 +42,8 @@ export const communities: Community[] = [
 		frequency: '',
 		/* TODO: replace with a description written by the people who run this group. */
 		blurb: 'A group in the midlands.',
-		x: 60,
-		y: 58.1,
-		label: 'right',
+		lat: 53.0344,
+		lon: -7.2998,
 		status: 'live'
 	},
 	{
@@ -60,12 +53,14 @@ export const communities: Community[] = [
 		frequency: '',
 		/* TODO: replace with a description written by the people who run this group. */
 		blurb: 'A group in Ennis, building whatever people turn up with.',
-		x: 31.8,
-		y: 62.1,
-		label: 'below',
+		lat: 52.8436,
+		lon: -8.9864,
 		status: 'live'
 	}
 ];
+
+/* Where it started - shown on the map, but not a community you can join. */
+export const origin = { name: 'Headford', county: 'Co. Galway', lat: 53.4692, lon: -9.1094 };
 
 /* Communities that exist as conversations, not yet as rooms.
    TODO: confirm which of these we can name publicly. */
