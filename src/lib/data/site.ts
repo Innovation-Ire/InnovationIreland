@@ -37,7 +37,7 @@ export const links = {
 	becomePartner: mailto('Partnering with Innovation Ireland'),
 	sponsorship: '/docs/why-partner-with-innovation-ireland.pdf',
 	donate: '/donate',
-	donationForm: 'https://hcb.hackclub.com/donations/start/spark-innovation-hub',
+	donationForm: 'https://hcb.hackclub.com/donations/start/spark-innovation-hub?background=ffffff',
 	contact: `mailto:${contactEmail}`,
 	contactEmail
 };
