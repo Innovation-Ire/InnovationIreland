@@ -73,8 +73,16 @@
 
 	@media (max-width: 520px) {
 		.toast {
+			right: 0.75rem;
+			left: 0.75rem;
+			bottom: 0.75rem;
+			max-width: none;
 			flex-direction: column;
-			align-items: flex-start;
+			align-items: stretch;
+		}
+
+		.actions {
+			justify-content: flex-end;
 		}
 	}
 

@@ -4,11 +4,14 @@
 	import { communities, origin } from '$lib/data/communities';
 
 	let {
+		/* light: green pixels for white backgrounds. dark: white pixels for the green hero */
+		tone = 'dark',
 		/* mini: small static locator with one community highlighted, no labels */
 		mini = false,
 		highlight = null,
 		class: className = ''
 	}: {
+		tone?: 'dark' | 'light';
 		mini?: boolean;
 		highlight?: string | null;
 		class?: string;
@@ -18,8 +21,8 @@
 	let canvas: HTMLCanvasElement;
 
 	const toGrid = (lat: number, lon: number): [number, number] => [
-		((lon - grid.minLon) * grid.cosLat) / grid.step,
-		(grid.maxLat - lat) / grid.step
+		Math.round(((lon - grid.minLon) * grid.cosLat) / grid.step),
+		Math.round((grid.maxLat - lat) / grid.step)
 	];
 
 	type Pin = { id: string; name: string; q: number; r: number; origin: boolean; side: 1 | -1 };
@@ -42,23 +45,34 @@
 					.join(', ')}, and ${origin.name}, where it started.`
 	);
 
+	/* stable per-cell noise, so the shading texture is the same on every load */
+	const hash = (q: number, r: number) => {
+		const s = Math.sin(q * 127.1 + r * 311.7) * 43758.5453;
+		return s - Math.floor(s);
+	};
+
 	onMount(() => {
 		const ctx = canvas.getContext('2d');
 		if (!ctx) return;
 
-		/* mini maps use every other dot so they stay legible when small */
+		const light = tone === 'light';
 		const raw = dots.split(' ').map((s) => s.split(',').map(Number) as [number, number]);
+		/* mini maps use every other cell so the pixels stay legible when small */
 		const pts = mini ? raw.filter(([q, r]) => q % 2 === 0 && r % 2 === 0) : raw;
 		const n = pts.length;
-		/* per-dot spring state: offset, velocity and scale */
-		const ox = new Float32Array(n);
-		const oy = new Float32Array(n);
-		const vx = new Float32Array(n);
-		const vy = new Float32Array(n);
-		const sc = new Float32Array(n).fill(1);
-		const vs = new Float32Array(n);
+		const shade = Float32Array.from(pts, ([q, r]) => {
+			const h = hash(q, r);
+			return h < 0.07 ? 0.35 : h < 0.2 ? 0.62 : 1;
+		});
+		/* per-cell "heat" from the cursor, on a damped spring so it glows and fades naturally */
+		const heat = new Float32Array(n);
+		const vel = new Float32Array(n);
 
 		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const rgb = light ? '22, 155, 98' : '255, 255, 255';
+		const hot = light ? [255, 136, 62] : [255, 210, 63];
+		const base = light ? [22, 155, 98] : [255, 255, 255];
+
 		let w = 0;
 		let h = 0;
 		let dpr = 1;
@@ -67,12 +81,17 @@
 		let my = 0;
 		let cx = 0;
 		let cy = 0;
+		let inside = false;
 		let strength = 0;
-		let target = 0;
+		let intro = reduce || mini ? 1 : 0;
 
 		function layout() {
-			const cell = Math.min(w / (grid.cols + 1), h / (grid.rows + 1));
-			return { cell, x0: (w - grid.cols * cell) / 2, y0: (h - grid.rows * cell) / 2 };
+			const cell = Math.floor(Math.min(w / (grid.cols + 2), h / (grid.rows + 2)) * 4) / 4;
+			return {
+				cell,
+				x0: Math.round((w - grid.cols * cell) / 2),
+				y0: Math.round((h - grid.rows * cell) / 2)
+			};
 		}
 
 		function resize() {
@@ -85,34 +104,23 @@
 			draw();
 		}
 
-		/* advance the springs one frame; returns how much is still moving */
 		function step() {
-			strength += (target - strength) * 0.08;
-			cx += (mx - cx) * 0.18;
-			cy += (my - cy) * 0.18;
+			strength += ((inside ? 1 : 0) - strength) * 0.1;
+			cx += (mx - cx) * 0.22;
+			cy += (my - cy) * 0.22;
+			if (intro < 1) intro = Math.min(1, intro + 0.025);
 
 			const { cell, x0, y0 } = layout();
-			const reach = cell * 9;
-			const push = cell * 1.6;
-			let energy = Math.abs(target - strength);
+			const reach = cell * 6;
+			let energy = Math.abs((inside ? 1 : 0) - strength) + (intro < 1 ? 1 : 0);
 
 			for (let i = 0; i < n; i++) {
-				const x = x0 + pts[i][0] * cell;
-				const y = y0 + pts[i][1] * cell;
-				const dx = x - cx;
-				const dy = y - cy;
-				const d = Math.hypot(dx, dy) || 1;
-				const f = strength * Math.exp(-((d / reach) ** 2) * 2.2);
-				const tx = (dx / d) * f * push;
-				const ty = (dy / d) * f * push;
-
-				vx[i] = (vx[i] + (tx - ox[i]) * 0.09) * 0.8;
-				vy[i] = (vy[i] + (ty - oy[i]) * 0.09) * 0.8;
-				vs[i] = (vs[i] + (1 + f * 0.9 - sc[i]) * 0.12) * 0.78;
-				ox[i] += vx[i];
-				oy[i] += vy[i];
-				sc[i] += vs[i];
-				energy += Math.abs(vx[i]) + Math.abs(vy[i]) + Math.abs(vs[i]) * 4;
+				const dx = x0 + pts[i][0] * cell - cx;
+				const dy = y0 + pts[i][1] * cell - cy;
+				const target = strength * Math.exp(-(dx * dx + dy * dy) / (reach * reach));
+				vel[i] = (vel[i] + (target - heat[i]) * 0.14) * 0.74;
+				heat[i] += vel[i];
+				energy += Math.abs(vel[i]);
 			}
 			return energy;
 		}
@@ -123,91 +131,107 @@
 			ctx.clearRect(0, 0, w, h);
 
 			const { cell, x0, y0 } = layout();
-			const base = cell * (mini ? 0.62 : 0.3);
+			const size = cell * (mini ? 0.78 : 0.72);
+			/* the island scans in from the top on first paint */
+			const edge = intro * (grid.rows + 12);
 
 			for (let i = 0; i < n; i++) {
-				const s = sc[i];
-				ctx.fillStyle = `rgba(22, 155, 98, ${Math.min(1, (mini ? 0.55 : 0.4) + (s - 1) * 0.7)})`;
-				ctx.beginPath();
-				ctx.arc(x0 + pts[i][0] * cell + ox[i], y0 + pts[i][1] * cell + oy[i], base * s, 0, Math.PI * 2);
-				ctx.fill();
+				const [q, r] = pts[i];
+				const reveal = Math.min(1, Math.max(0, (edge - r - hash(r, q) * 10) / 3));
+				if (reveal <= 0) continue;
+				const t = Math.min(1, Math.max(0, heat[i]));
+				const s = size * (1 + t * 0.28) * reveal;
+				if (t > 0.04) {
+					const c = base.map((b, k) => Math.round(b + (hot[k] - b) * t));
+					ctx.fillStyle = `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+				} else {
+					ctx.fillStyle = `rgba(${rgb}, ${shade[i] * (light ? 0.75 : 0.92)})`;
+				}
+				ctx.fillRect(x0 + q * cell - s / 2, y0 + r * cell - s / 2, s, s);
 			}
 
-			const size = Math.round(Math.max(12, Math.min(15, cell * 1.6)));
-			ctx.font = `700 ${size}px "Schibsted Grotesk", system-ui, sans-serif`;
+			const font = Math.round(Math.max(12, Math.min(15, cell * 1.35)));
+			ctx.font = `700 ${font}px "Schibsted Grotesk", system-ui, sans-serif`;
 			ctx.textBaseline = 'middle';
-			ctx.lineJoin = 'round';
 
 			for (const pin of pins) {
 				if (mini && pin.id !== highlight) continue;
+				if (!mini && intro < 0.9) continue;
 				const x = x0 + pin.q * cell;
 				const y = y0 + pin.r * cell;
-				const r = mini ? Math.max(4, cell * 1.3) : cell * (pin.origin ? 0.75 : 0.9);
+				const s = mini ? Math.max(7, cell * 2.6) : cell * 1.9;
 
-				if (mini) {
-					ctx.fillStyle = 'rgba(255, 136, 62, 0.25)';
-					ctx.beginPath();
-					ctx.arc(x, y, r * 2.2, 0, Math.PI * 2);
-					ctx.fill();
-				}
-
-				ctx.fillStyle = pin.origin || mini ? '#ff883e' : '#111311';
-				ctx.strokeStyle = '#ffffff';
-				ctx.lineWidth = 2.5;
-				ctx.beginPath();
-				ctx.arc(x, y, r, 0, Math.PI * 2);
-				ctx.fill();
-				ctx.stroke();
-
+				ctx.fillStyle = pin.origin ? '#ffd23f' : '#ff883e';
+				ctx.fillRect(x - s / 2, y - s / 2, s, s);
 				if (mini) continue;
-				const lx = x + pin.side * (r + 7);
-				ctx.textAlign = pin.side === 1 ? 'left' : 'right';
-				ctx.lineWidth = 5;
-				ctx.strokeStyle = '#ffffff';
-				ctx.strokeText(pin.name, lx, y);
-				ctx.fillStyle = '#111311';
-				ctx.fillText(pin.name, lx, y);
+
+				const pad = 6;
+				const tw = ctx.measureText(pin.name).width;
+				const bw = tw + pad * 2;
+				const bh = font + 10;
+				const bx = pin.side === 1 ? x + s / 2 + 4 : x - s / 2 - 4 - bw;
+				ctx.fillStyle = light ? '#111311' : '#0b5e3a';
+				ctx.fillRect(bx, y - bh / 2, bw, bh);
+				ctx.fillStyle = '#ffffff';
+				ctx.textAlign = 'left';
+				ctx.fillText(pin.name, bx + pad, y + 0.5);
 			}
 		}
 
 		function loop() {
 			const energy = step();
 			draw();
-			raf = energy > 0.02 ? requestAnimationFrame(loop) : 0;
+			raf = energy > 0.01 ? requestAnimationFrame(loop) : 0;
 		}
 
-		function move(e: PointerEvent) {
+		function kick() {
+			if (!raf) raf = requestAnimationFrame(loop);
+		}
+
+		function point(e: PointerEvent) {
 			const r = canvas.getBoundingClientRect();
+			const was = inside;
 			mx = e.clientX - r.left;
 			my = e.clientY - r.top;
-			if (target === 0) {
-				/* entering: start the smoothed cursor where the pointer is */
+			inside = mx > -40 && my > -40 && mx < r.width + 40 && my < r.height + 40;
+			if (inside && !was) {
 				cx = mx;
 				cy = my;
 			}
-			target = 1;
-			if (!raf) raf = requestAnimationFrame(loop);
+			if (inside || was) kick();
 		}
 
-		function leave() {
-			target = 0;
-			if (!raf) raf = requestAnimationFrame(loop);
+		function release() {
+			inside = false;
+			kick();
+		}
+
+		/* touch: let the glow fade once the finger lifts */
+		function lift(e: PointerEvent) {
+			if (e.pointerType !== 'mouse') release();
 		}
 
 		const ro = new ResizeObserver(resize);
 		ro.observe(box);
 		document.fonts?.ready.then(resize);
+		kick();
 
 		if (!reduce && !mini) {
-			box.addEventListener('pointermove', move);
-			box.addEventListener('pointerleave', leave);
+			window.addEventListener('pointermove', point, { passive: true });
+			window.addEventListener('pointerdown', point, { passive: true });
+			window.addEventListener('pointerup', lift);
+			window.addEventListener('pointercancel', release);
+			document.documentElement.addEventListener('pointerleave', release);
 		}
 
 		return () => {
 			cancelAnimationFrame(raf);
 			ro.disconnect();
-			box.removeEventListener('pointermove', move);
-			box.removeEventListener('pointerleave', leave);
+			window.removeEventListener('pointermove', point);
+			window.removeEventListener('pointerdown', point);
+			window.removeEventListener('pointerup', lift);
+			window.removeEventListener('pointercancel', release);
+			document.documentElement.removeEventListener('pointerleave', release);
 		};
 	});
 </script>

@@ -21,7 +21,7 @@
 	title="Help us build this."
 	lede="Innovation Ireland is run by young people and funded by nobody in particular. We work with companies and organisations who want the next generation of Irish engineers, founders and makers to actually exist."
 >
-	<Button href={links.contact} size="lg">Become a partner</Button>
+	<Button href={links.contact} size="lg" variant="secondary">Become a partner</Button>
 	<Button href={links.sponsorship} size="lg" variant="outline" target="_blank" rel="noreferrer">
 		Why partner with us (PDF)
 	</Button>

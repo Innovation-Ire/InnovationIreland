@@ -9,7 +9,7 @@
 	{#each communities as c, i (c.id)}
 		<li use:reveal={i}>
 			<a class="card" href={links.join} use:tilt={6}>
-				<span class="locator"><IrelandMap mini highlight={c.id} /></span>
+				<span class="locator"><IrelandMap mini tone="light" highlight={c.id} /></span>
 				<span class="county">{c.county}</span>
 				<span class="name">{c.name}</span>
 				<span class="blurb">{c.blurb}</span>
@@ -121,5 +121,28 @@
 
 	.start .go {
 		color: #c4541b;
+	}
+	/* phones: a swipeable row instead of a long stack */
+	@media (max-width: 640px) {
+		.cards {
+			grid-template-columns: none;
+			grid-auto-flow: column;
+			grid-auto-columns: 78%;
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			scroll-snap-type: x mandatory;
+			margin-inline: calc(var(--gutter) * -1);
+			padding: 0.5rem var(--gutter) 1.25rem;
+			scroll-padding-inline: var(--gutter);
+			scrollbar-width: none;
+		}
+
+		.cards::-webkit-scrollbar {
+			display: none;
+		}
+
+		.cards > li {
+			scroll-snap-align: start;
+		}
 	}
 </style>

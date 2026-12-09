@@ -11,7 +11,7 @@
 	const shown = $derived(limit ? projects.filter((p) => p.photo !== 'empty').slice(0, limit) : projects);
 </script>
 
-<ul class="wall">
+<ul class="wall" class:preview={!!limit}>
 	{#each shown as p, i (p.name)}
 		<li class="item" use:reveal={i % 3} style:--a="{angles[i % angles.length]}deg">
 			{#if p.photo === 'empty'}
@@ -144,6 +144,29 @@
 	@media (max-width: 560px) {
 		.wall {
 			grid-template-columns: 1fr;
+		}
+	}
+	/* phones: a swipeable row instead of a long stack */
+	@media (max-width: 640px) {
+		.wall.preview {
+			grid-template-columns: none;
+			grid-auto-flow: column;
+			grid-auto-columns: 78%;
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			scroll-snap-type: x mandatory;
+			margin-inline: calc(var(--gutter) * -1);
+			padding: 0.5rem var(--gutter) 1.25rem;
+			scroll-padding-inline: var(--gutter);
+			scrollbar-width: none;
+		}
+
+		.wall.preview::-webkit-scrollbar {
+			display: none;
+		}
+
+		.wall.preview > li {
+			scroll-snap-align: start;
 		}
 	}
 </style>

@@ -21,7 +21,7 @@
 	title="Find your people."
 	lede="Innovation Ireland isn't one organisation in Dublin that everyone else has to travel to. Young people run their own communities where they actually live: a room, a night of the week, and whatever everyone's building at the time."
 >
-	<Button href={links.join} size="lg">Join a community</Button>
+	<Button href={links.join} size="lg" variant="secondary">Join a community</Button>
 	<Button href="#start-one" size="lg" variant="outline">Start one</Button>
 	{#snippet aside()}
 		<div class="map-panel"><IrelandMap /></div>
@@ -62,6 +62,13 @@
 <style>
 	.map-panel {
 		height: clamp(380px, 40vw, 540px);
+	}
+
+	@media (max-width: 900px) {
+		.map-panel {
+			height: min(110vw, 480px);
+			margin-inline: calc(var(--gutter) * -1);
+		}
 	}
 
 	.title {

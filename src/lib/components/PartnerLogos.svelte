@@ -39,16 +39,18 @@
 	.logos {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
-		gap: 1px;
-		background: var(--line);
+		background: #fff;
 		border: 1px solid var(--line);
 		border-radius: var(--radius);
 		overflow: hidden;
 	}
 
+	/* inner rules drawn per tile; the outer ones overlap the list border and are clipped */
 	li {
 		display: flex;
-		background: #fff;
+		margin: 0 -1px -1px 0;
+		border-right: 1px solid var(--line);
+		border-bottom: 1px solid var(--line);
 	}
 
 	.tile {

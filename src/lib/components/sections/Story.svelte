@@ -93,5 +93,10 @@
 		.below {
 			grid-template-columns: 1fr;
 		}
+
+		.sticker {
+			top: -2.25rem;
+			right: 0.25rem;
+		}
 	}
 </style>

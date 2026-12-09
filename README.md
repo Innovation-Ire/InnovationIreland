@@ -23,7 +23,7 @@ src/
     data/                     content arrays, plus ireland-dots.ts (generated map grid)
     components/
       Nav  Footer  Button  Sticker  PageHero  ConsentToast
-      IrelandMap              interactive dot-matrix map (also a `mini` locator mode)
+      IrelandMap              interactive pixel map (`tone` dark/light, `mini` locator mode)
       CommunityCards  EventList  ProjectWall  PartnerLogos  ScrollText
       sections/               homepage-only sections (Hero, PhotoRail, Story, Cta)
   routes/                     one folder per page
@@ -33,6 +33,8 @@ src/
 
 - White page, near-black ink, Irish flag green `--green` as the main colour, orange
   `--orange` and yellow only for stickers and small accents.
+- Page headers are full-bleed flag green on graph-paper grid lines (`.green.grid-lines`);
+  tinted sections use the same grid, faintly.
 - No cream backgrounds, no italic or underlined words for emphasis, no handwriting fonts.
 - Craft comes from real objects: photo prints with white borders, die-cut stickers,
   event tickets with a tear-off stub. Use real photos (`src/lib/data/photos.ts`) wherever
@@ -51,7 +53,7 @@ All of it is switched off under `prefers-reduced-motion`.
 | `use:reveal={i}` | fades and slides an element in once, staggered by `i` |
 | `use:scrollProgress` | writes `--p` (0 → 1) as the element crosses the viewport; CSS does the rest |
 | `use:tilt={deg}` | pointer-driven 3D tilt via `--rx` / `--ry` |
-| `IrelandMap` | dots spring away from the cursor and settle back |
+| `IrelandMap` | square-pixel map; pixels near the cursor (or a tap) glow and grow, then fade back on a spring |
 | `ScrollText` | words light up one after another while scrolling |
 | `PhotoRail` | two rows of photo prints on a 3D plane that slide and flatten with scroll |
 | `Cta` | a stack of photo prints that fans out as it scrolls in |

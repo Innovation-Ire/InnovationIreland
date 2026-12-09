@@ -14,7 +14,7 @@
 	} = $props();
 </script>
 
-<header class="page-hero" class:split={!!aside}>
+<header class="page-hero green grid-lines" class:split={!!aside}>
 	<div class="wrap grid">
 		<div class="copy">
 			<h1>{title}</h1>
@@ -28,7 +28,8 @@
 <style>
 	.page-hero {
 		position: relative;
-		padding: calc(68px + clamp(3rem, 7vw, 5.5rem)) 0 clamp(3rem, 7vw, 5rem);
+		padding: calc(68px + clamp(2.5rem, 7vw, 5.5rem)) 0 clamp(3rem, 7vw, 5rem);
+		overflow: hidden;
 	}
 
 	.grid {
@@ -51,6 +52,7 @@
 	.lede {
 		max-width: 52ch;
 		margin: 0;
+		color: rgba(255, 255, 255, 0.88);
 		animation: up 0.9s var(--ease) 0.12s both;
 	}
 
@@ -82,6 +84,13 @@
 	@media (max-width: 900px) {
 		.split .grid {
 			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 520px) {
+		.extra {
+			flex-direction: column;
+			align-items: stretch;
 		}
 	}
 </style>

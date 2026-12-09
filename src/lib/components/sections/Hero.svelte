@@ -8,75 +8,79 @@
 	const next = upcomingEvents[0];
 </script>
 
-<section class="hero">
-	<div class="wrap grid">
-		<div class="copy">
-			<h1>Ireland's community for young people who build.</h1>
+<section class="hero green grid-lines">
+	<div class="wrap copy">
+		<h1>Ireland's community for young people who build.</h1>
 
-			<p class="intro">
-				Meet other ambitious young people. Build real things, run projects, go to hackathons, and
-				start something of your own. Free, nonprofit, and run by people your age.
+		<p class="intro">
+			Meet other ambitious young people. Build real things, run projects, go to hackathons, and
+			start something of your own. Free, nonprofit, and run by people your age.
+		</p>
+
+		<div class="actions">
+			<Button href={links.join} size="lg" variant="secondary">Join Innovation Ireland</Button>
+			<Button href={links.startCommunity} size="lg" variant="outline">Start a community</Button>
+		</div>
+
+		{#if next}
+			<p class="next">
+				<span class="pip" aria-hidden="true"></span>
+				Next event: <a href="/events">{next.name}</a>, {next.when}
 			</p>
-
-			<div class="actions">
-				<Button href={links.join} size="lg">Join Innovation Ireland</Button>
-				<Button href={links.startCommunity} size="lg" variant="outline">Start a community</Button>
-			</div>
-
-			{#if next}
-				<p class="next">
-					Next event: <a href="/events">{next.name}</a>, {next.when}
-				</p>
-			{/if}
-		</div>
-
-		<div class="stage">
-			<IrelandMap />
-			<span class="st s1"><Sticker shape="circle" rotate={-12}>Free to join</Sticker></span>
-			<span class="st s2"><Sticker color="var(--green)" ink="#fff" rotate={6}>Est. Headford, Co. Galway</Sticker></span>
-			<span class="st s3"><Sticker color="#ffd23f" rotate={-5} shape="rect">Run by young people</Sticker></span>
-		</div>
+		{/if}
 	</div>
 
-	<div class="wrap">
-		<ul class="stats">
-			{#each proof as item (item.label)}
-				<li>
-					<strong>{item.figure}</strong>
-					<span>{item.label}</span>
-				</li>
-			{/each}
-		</ul>
+	<div class="stage">
+		<IrelandMap />
+		<span class="st s1"><Sticker shape="circle" rotate={-12}>Free to join</Sticker></span>
+		<span class="st s2"><Sticker color="#fff" rotate={6}>Est. Headford, Co. Galway</Sticker></span>
+		<span class="st s3"><Sticker color="#ffd23f" rotate={-5} shape="rect">Run by young people</Sticker></span>
 	</div>
 </section>
 
+<div class="wrap">
+	<ul class="stats">
+		{#each proof as item (item.label)}
+			<li>
+				<strong>{item.figure}</strong>
+				<span>{item.label}</span>
+			</li>
+		{/each}
+	</ul>
+</div>
+
 <style>
 	.hero {
-		padding-top: calc(68px + clamp(2rem, 5vw, 3.5rem));
-		overflow-x: clip;
-	}
-
-	.grid {
-		display: grid;
-		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-		gap: clamp(1rem, 2vw, 2rem);
+		position: relative;
+		display: flex;
 		align-items: center;
+		min-height: min(100svh, 920px);
+		padding-top: 68px;
+		overflow: hidden;
 	}
 
 	.copy {
-		padding-block: 2rem;
+		position: relative;
+		z-index: 2;
+		padding-block: clamp(3rem, 8vw, 6rem);
+		pointer-events: none;
+	}
+
+	.copy > * {
+		max-width: min(36rem, 48%);
+		pointer-events: auto;
 	}
 
 	h1 {
-		font-size: clamp(2.6rem, 1.4rem + 4.4vw, 5.4rem);
+		font-size: clamp(2.6rem, 1.4rem + 4.2vw, 5.4rem);
 		margin-bottom: 1.75rem;
 		animation: up 0.9s var(--ease) both;
 	}
 
 	.intro {
 		font-size: var(--fs-lg);
-		color: var(--ink-2);
-		max-width: 42ch;
+		color: rgba(255, 255, 255, 0.88);
+		max-width: 40ch;
 		margin-bottom: 2rem;
 		animation: up 0.9s var(--ease) 0.1s both;
 	}
@@ -91,13 +95,22 @@
 	.next {
 		margin: 2rem 0 0;
 		font-size: 0.95rem;
-		color: var(--ink-2);
+		color: rgba(255, 255, 255, 0.85);
 		animation: up 0.9s var(--ease) 0.26s both;
 	}
 
+	.pip {
+		display: inline-block;
+		width: 9px;
+		height: 9px;
+		margin-right: 0.5rem;
+		background: #ffd23f;
+		animation: blink 1.6s steps(2, jump-none) infinite;
+	}
+
 	.next a {
-		color: var(--green-ink);
-		font-weight: 600;
+		color: #fff;
+		font-weight: 700;
 		text-decoration: none;
 	}
 
@@ -105,12 +118,14 @@
 		text-decoration: underline;
 	}
 
-	/* the map sits straight on the page, bleeding slightly past the column */
+	/* the map takes the right side of the hero and runs off its edge */
 	.stage {
-		position: relative;
-		height: clamp(540px, 60vw, 840px);
-		margin-right: calc(var(--gutter) * -1);
-		animation: fade 1.2s var(--ease) 0.1s both;
+		position: absolute;
+		top: 68px;
+		right: max(-4vw, -60px);
+		bottom: 0;
+		width: 58%;
+		animation: fade 1s var(--ease) both;
 	}
 
 	.st {
@@ -120,30 +135,29 @@
 	}
 
 	.s1 {
-		top: 36%;
-		right: 0;
-		animation-delay: 0.5s;
+		top: 40%;
+		right: 9%;
+		animation-delay: 1.1s;
 	}
 
 	.s3 {
-		top: 5%;
-		left: 2%;
-		animation-delay: 0.65s;
+		top: 9%;
+		left: 10%;
+		animation-delay: 1.25s;
 	}
 
 	.s2 {
-		right: 6%;
-		bottom: 6%;
-		animation-delay: 0.8s;
+		right: 12%;
+		bottom: 7%;
+		animation-delay: 1.4s;
 	}
 
 	.stats {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 1.5rem;
-		margin-top: clamp(1.5rem, 4vw, 3rem);
-		padding-block: 1.75rem;
-		border-block: 1px solid var(--line);
+		padding-block: clamp(1.75rem, 4vw, 2.5rem);
+		border-bottom: 1px solid var(--line);
 	}
 
 	.stats li {
@@ -184,18 +198,70 @@
 		}
 	}
 
+	@keyframes blink {
+		50% {
+			opacity: 0.2;
+		}
+	}
+
+	/* phones and small tablets: copy first, then the map full-width underneath */
 	@media (max-width: 900px) {
-		.grid {
-			grid-template-columns: 1fr;
+		.hero {
+			flex-direction: column;
+			align-items: stretch;
+			min-height: 0;
+		}
+
+		.copy {
+			padding-block: 2.5rem 0;
+		}
+
+		.copy > * {
+			max-width: none;
 		}
 
 		.stage {
-			height: min(560px, 130vw);
-			margin: 0 calc(var(--gutter) * -0.5);
+			position: relative;
+			top: auto;
+			right: auto;
+			width: 100%;
+			height: min(125vw, 620px);
+		}
+
+		.s1 {
+			top: 34%;
+			right: 4%;
+		}
+
+		.s3 {
+			top: 4%;
+			left: 5%;
+		}
+
+		.s2 {
+			right: 6%;
+			bottom: 5%;
 		}
 
 		.stats {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1.25rem 1rem;
+		}
+	}
+
+	@media (max-width: 520px) {
+		.actions {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		.stage :global(.sticker) {
+			font-size: 0.8rem;
+		}
+
+		.stage :global(.sticker.circle) {
+			width: 5.25rem;
+			height: 5.25rem;
 		}
 	}
 </style>

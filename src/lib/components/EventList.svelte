@@ -178,6 +178,18 @@
 			padding: 1.5rem;
 		}
 
+		.meta {
+			flex-direction: column;
+		}
+
+		.meta span + span::before {
+			display: none;
+		}
+
+		.act :global(.btn) {
+			width: 100%;
+		}
+
 		.stub {
 			border-left: 0;
 			border-top: 2px dashed var(--line);

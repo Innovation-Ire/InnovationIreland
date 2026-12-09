@@ -128,7 +128,18 @@
 		}
 
 		.card {
-			width: 160px;
+			width: 140px;
+		}
+	}
+
+	@media (max-width: 520px) {
+		.actions {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		.deck {
+			height: 250px;
 		}
 	}
 </style>
