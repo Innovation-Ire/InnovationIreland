@@ -16,14 +16,14 @@ export const links = {
 	partner: '/partners',
 	sponsorship: '/docs/why-partner-with-innovation-ireland.pdf',
 	donate: 'https://hcb.hackclub.com/donations/start/spark-innovation-hub',
-	contact: 'mailto:info@innovationireland.org',
-	contactEmail: 'info@innovationireland.org'
+	contact: 'mailto:team@innovationireland.org',
+	contactEmail: 'team@innovationireland.org'
 };
 
 export const proof = [
 	{ figure: '100+', label: 'Young builders' },
-	{ figure: '4 counties', label: 'Communities across Ireland' },
-	{ figure: 'Hackathons', label: 'National, and growing' },
+	{ figure: '4', label: 'Local communities' },
+	{ figure: 'National', label: 'Hackathons' },
 	{ figure: '100%', label: 'Nonprofit' }
 ];
 

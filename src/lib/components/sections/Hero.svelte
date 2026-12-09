@@ -1,171 +1,201 @@
 <script lang="ts">
 	import Button from '../Button.svelte';
-	import RoughUnderline from '../art/RoughUnderline.svelte';
-	import IrelandSketch from '../art/IrelandSketch.svelte';
-	import MapPin from '../art/MapPin.svelte';
-	import HandNote from '../art/HandNote.svelte';
-	import { communities } from '$lib/data/communities';
-	import { links } from '$lib/data/site';
-	import { inView } from '$lib/actions';
+	import IrelandMap from '../IrelandMap.svelte';
+	import Sticker from '../Sticker.svelte';
+	import { links, proof } from '$lib/data/site';
+	import { upcomingEvents } from '$lib/data/events';
+
+	const next = upcomingEvents[0];
 </script>
 
-<section class="hero" id="top">
-	<div class="shell">
-		<h1 class="br-wide" use:inView>
-			Ireland's community <br />
-			for young people <br />
-			who <span class="build">
-				build.
-				<span class="line"><RoughUnderline thickness={8} reveal="hover" /></span>
-			</span>
-		</h1>
+<section class="hero">
+	<div class="wrap grid">
+		<div class="copy">
+			<h1>Ireland's community for young people who build.</h1>
 
-		<div class="row">
-			<div class="copy">
-				<p class="lede">
-					Meet other ambitious young people. Build real things. Run projects. Go to hackathons.
-					Start something.
-				</p>
+			<p class="intro">
+				Meet other ambitious young people. Build real things, run projects, go to hackathons, and
+				start something of your own. Free, nonprofit, and run by people your age.
+			</p>
 
-				<div class="actions">
-					<Button href={links.join} size="lg">Join Innovation Ireland</Button>
-					<Button href={links.startCommunity} variant="secondary" size="lg">
-						Start a community
-					</Button>
-				</div>
-
-				<p class="note">
-					<HandNote rotate={-2} arrow="hook" size="1.3rem">
-						free, and run by people your own age
-					</HandNote>
-				</p>
+			<div class="actions">
+				<Button href={links.join} size="lg">Join Innovation Ireland</Button>
+				<Button href={links.startCommunity} size="lg" variant="outline">Start a community</Button>
 			</div>
 
-			<div class="art">
-				<div class="sketch" use:inView={{ threshold: 0.15 }}>
-					<IrelandSketch thickness={2.6} />
-					{#each communities as c (c.id)}
-						<span class="mark" style:left="{c.x}%" style:top="{c.y}%">
-							<MapPin size="1rem" />
-						</span>
-					{/each}
-				</div>
-			</div>
+			{#if next}
+				<p class="next">
+					Next event: <a href="/events">{next.name}</a>, {next.when}
+				</p>
+			{/if}
 		</div>
+
+		<div class="stage">
+			<IrelandMap />
+			<span class="st s1"><Sticker shape="circle" rotate={-12}>Free to join</Sticker></span>
+			<span class="st s2"><Sticker color="var(--green)" ink="#fff" rotate={6}>Est. Headford, Co. Galway</Sticker></span>
+			<span class="st s3"><Sticker color="#ffd23f" rotate={-5} shape="rect">Run by young people</Sticker></span>
+		</div>
+	</div>
+
+	<div class="wrap">
+		<ul class="stats">
+			{#each proof as item (item.label)}
+				<li>
+					<strong>{item.figure}</strong>
+					<span>{item.label}</span>
+				</li>
+			{/each}
+		</ul>
 	</div>
 </section>
 
 <style>
 	.hero {
-		padding-block: clamp(2.25rem, 5vw, 4rem) clamp(2.5rem, 5.5vw, 4.5rem);
-		overflow: hidden;
+		padding-top: calc(68px + clamp(2rem, 5vw, 3.5rem));
+		overflow-x: clip;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		gap: clamp(1rem, 2vw, 2rem);
+		align-items: center;
+	}
+
+	.copy {
+		padding-block: 2rem;
 	}
 
 	h1 {
-		font-size: clamp(2.5rem, 0.7rem + 6.9vw, 5.5rem);
-		margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+		font-size: clamp(2.6rem, 1.4rem + 4.4vw, 5.4rem);
+		margin-bottom: 1.75rem;
+		animation: up 0.9s var(--ease) both;
 	}
 
-	.build {
-		position: relative;
-		display: inline-block;
-		color: var(--green);
-		white-space: nowrap;
-	}
-
-	.line {
-		position: absolute;
-		left: 0;
-		right: -2%;
-		bottom: -0.02em;
-		display: block;
-		height: 0.3em;
-		--draw: 0;
-	}
-
-	:global([data-inview]) .line {
-		--draw: 1;
-	}
-
-	.row {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) clamp(12rem, 19vw, 16.5rem);
-		gap: clamp(1.5rem, 5vw, 4rem);
-		align-items: start;
-	}
-
-	.lede {
-		font-size: clamp(1.05rem, 0.98rem + 0.5vw, 1.4rem);
-		max-width: 40ch;
-		margin-bottom: clamp(1.6rem, 3vw, 2.2rem);
+	.intro {
+		font-size: var(--fs-lg);
+		color: var(--ink-2);
+		max-width: 42ch;
+		margin-bottom: 2rem;
+		animation: up 0.9s var(--ease) 0.1s both;
 	}
 
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.9rem;
+		gap: 0.75rem;
+		animation: up 0.9s var(--ease) 0.18s both;
 	}
 
-	.note {
-		margin: 1.3rem 0 0;
-		padding-left: clamp(0rem, 3vw, 2.5rem);
+	.next {
+		margin: 2rem 0 0;
+		font-size: 0.95rem;
+		color: var(--ink-2);
+		animation: up 0.9s var(--ease) 0.26s both;
 	}
 
-	.art {
+	.next a {
+		color: var(--green-ink);
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.next a:hover {
+		text-decoration: underline;
+	}
+
+	/* the map sits straight on the page, bleeding slightly past the column */
+	.stage {
 		position: relative;
+		height: clamp(540px, 60vw, 840px);
+		margin-right: calc(var(--gutter) * -1);
+		animation: fade 1.2s var(--ease) 0.1s both;
 	}
 
-	.sketch {
-		position: relative;
-		width: 100%;
-		transform: rotate(2.5deg);
-		margin-top: -2.5rem;
-	}
-
-	.mark {
+	.st {
 		position: absolute;
-		translate: -50% -50%;
-		animation: bob 3.4s ease-in-out infinite;
+		z-index: 1;
+		animation: stick 0.7s cubic-bezier(0.34, 1.6, 0.5, 1) both;
 	}
 
-	.mark:nth-of-type(2) {
-		animation-delay: -0.8s;
-	}
-	.mark:nth-of-type(3) {
-		animation-delay: -1.6s;
-	}
-	.mark:nth-of-type(4) {
-		animation-delay: -2.4s;
+	.s1 {
+		top: 36%;
+		right: 0;
+		animation-delay: 0.5s;
 	}
 
-	@keyframes bob {
-		0%,
-		100% {
-			transform: translateY(0) rotate(-2deg);
+	.s3 {
+		top: 5%;
+		left: 2%;
+		animation-delay: 0.65s;
+	}
+
+	.s2 {
+		right: 6%;
+		bottom: 6%;
+		animation-delay: 0.8s;
+	}
+
+	.stats {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1.5rem;
+		margin-top: clamp(1.5rem, 4vw, 3rem);
+		padding-block: 1.75rem;
+		border-block: 1px solid var(--line);
+	}
+
+	.stats li {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+
+	strong {
+		font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.4rem);
+		font-weight: 800;
+		letter-spacing: -0.035em;
+		line-height: 1.1;
+	}
+
+	.stats span {
+		color: var(--ink-3);
+		font-size: 0.95rem;
+	}
+
+	@keyframes up {
+		from {
+			opacity: 0;
+			translate: 0 0.5em;
 		}
-		50% {
-			transform: translateY(-4px) rotate(3deg);
+	}
+
+	@keyframes fade {
+		from {
+			opacity: 0;
 		}
 	}
 
-	@media (max-width: 760px) {
-		.row {
+	@keyframes stick {
+		from {
+			opacity: 0;
+			scale: 1.4;
+		}
+	}
+
+	@media (max-width: 900px) {
+		.grid {
 			grid-template-columns: 1fr;
 		}
 
-		.art {
-			order: -1;
-			width: 9.5rem;
-			margin-left: auto;
-			margin-bottom: 0.5rem;
+		.stage {
+			height: min(560px, 130vw);
+			margin: 0 calc(var(--gutter) * -0.5);
 		}
 
-		.sketch {
-			margin-top: 0;
-		}
-
-		.note {
-			padding-left: 0;
+		.stats {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 </style>

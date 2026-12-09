@@ -35,10 +35,20 @@ export function setConsent(choice: Consent) {
 		/* private browsing etc - the choice just won't be remembered */
 	}
 	if (choice === 'accepted') initAnalytics();
+	else if (initialised) posthog.opt_out_capturing();
+}
+
+/** Re-opens the consent prompt (footer "Analytics settings"). */
+export function openConsent() {
+	if (browser) window.dispatchEvent(new Event('ii:consent-open'));
 }
 
 function initAnalytics() {
-	if (!browser || initialised) return;
+	if (!browser) return;
+	if (initialised) {
+		if (posthog.has_opted_out_capturing()) posthog.opt_in_capturing();
+		return;
+	}
 	initialised = true;
 
 	posthog.init(POSTHOG_KEY, {

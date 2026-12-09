@@ -1,5 +1,6 @@
 <script lang="ts">
-	import PageHead from '$lib/components/PageHead.svelte';
+	import PageHero from '$lib/components/PageHero.svelte';
+	import { openConsent } from '$lib/analytics';
 	import { links } from '$lib/data/site';
 </script>
 
@@ -11,15 +12,11 @@
 	/>
 </svelte:head>
 
-<PageHead eyebrow="Privacy" lede="Short version: we track anonymised pageviews so we know which parts of the site are actually useful. That's it.">
-	{#snippet title()}
-		Privacy &amp; cookies.
-	{/snippet}
-</PageHead>
+<PageHero title="Privacy & cookies." lede="Short version: we track anonymised pageviews so we know which parts of the site are actually useful. That's it." />
 
 <section class="section privacy">
-	<div class="shell">
-		<div class="copy">
+	<div class="wrap">
+		<div class="copy prose">
 		<h2>What we collect</h2>
 		<p>
 			We use <a href="https://posthog.com" target="_blank" rel="noreferrer">PostHog</a>, an analytics
@@ -39,10 +36,10 @@
 
 		<h2>Your choice</h2>
 		<p>
-			Nothing is tracked until you accept the cookie banner. If you decline, or close the banner
-			without choosing, no analytics run and no cookie is set. You can change your mind at any
-			time by clearing this site's data in your browser settings, which will show the banner
-			again on your next visit.
+			Nothing is tracked until you press "Sure" on the small "Can we track cookies?" prompt. If you press "No
+			thanks", or ignore it, no analytics run and no cookie is set. You can change your mind at
+			any time:
+			<button type="button" class="inline" onclick={openConsent}>open analytics settings</button>.
 		</p>
 
 		<h2>Who to contact</h2>
@@ -61,11 +58,20 @@
 
 <style>
 	.copy {
-		max-width: var(--measure-copy);
+		max-width: 68ch;
+	}
+
+	.inline {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--green-ink);
+		font-weight: 600;
+		cursor: pointer;
 	}
 
 	h2 {
-		font-size: var(--step-2);
+		font-size: var(--fs-h3);
 		margin-top: clamp(2rem, 4vw, 3rem);
 		margin-bottom: 0.9rem;
 	}
@@ -75,15 +81,15 @@
 	}
 
 	p {
-		font-size: var(--step-0);
+		font-size: var(--fs-base);
 		line-height: 1.6;
 	}
 
 	.note {
 		margin-top: clamp(2rem, 4vw, 3rem);
 		padding-top: 1.25rem;
-		border-top: 2px solid var(--rule);
-		color: rgba(16, 31, 48, 0.6);
+		border-top: 1px solid var(--line);
+		color: var(--ink-3);
 		font-size: 0.9rem;
 	}
 </style>

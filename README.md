@@ -11,102 +11,63 @@ npm run check    # svelte-check (types + unused CSS)
 
 ## What's here
 
-This first pass is the complete homepage plus the reusable visual system it's built from.
 No auth, no database, no admin — all content lives in typed arrays under `src/lib/data/`.
 
 ```
 src/
-  app.css                     design tokens: colour, type scale, spacing, motion
-  app.html                    fonts (Archivo / Instrument Sans / Caveat / Space Mono)
+  app.css                     design tokens, layout helpers, reveal animation
+  app.html                    font (Schibsted Grotesk)
   lib/
-    actions.ts                inView — adds data-inview so drawings draw themselves on
-    data/                     temporary content arrays (see "Content" below)
+    motion.ts                 reveal / scrollProgress / tilt actions
+    analytics.ts              PostHog, only after consent
+    data/                     content arrays, plus ireland-dots.ts (generated map grid)
     components/
-      Nav.svelte  Footer.svelte  Button.svelte  PhotoSlot.svelte
-      art/                    the rough-drawing system (hand-authored SVG, no icon library)
-      sections/               one component per homepage section
-  routes/
-    +layout.svelte            nav + footer + document head
-    +page.svelte              the homepage, section by section
+      Nav  Footer  Button  Sticker  PageHero  ConsentToast
+      IrelandMap              interactive dot-matrix map (also a `mini` locator mode)
+      CommunityCards  EventList  ProjectWall  PartnerLogos  ScrollText
+      sections/               homepage-only sections (Hero, PhotoRail, Story, Cta)
+  routes/                     one folder per page
 ```
 
 ## Design rules
 
-- Deep navy `--navy`, warm cream `--cream`, Irish green `--green`, orange `--orange` in small doses.
-- **No gradients, no glows, no glass.** Flat colour, hard 2.5px borders, hard offset shadows.
-- Heavy uppercase Archivo for display, Instrument Sans for body, Caveat for handwriting,
-  Space Mono for small labels.
-- Drawings are only used where they say something. Whitespace is part of the design —
-  if a doodle isn't directing attention or adding personality, it doesn't go in.
-- Everything animated is small: a 1–2° photo rotation, a marker drawing itself, a button
-  moving 3px when pressed. All of it is switched off under `prefers-reduced-motion`.
+- White page, near-black ink, Irish flag green `--green` as the main colour, orange
+  `--orange` and yellow only for stickers and small accents.
+- No cream backgrounds, no italic or underlined words for emphasis, no handwriting fonts.
+- Craft comes from real objects: photo prints with white borders, die-cut stickers,
+  event tickets with a tear-off stub. Use real photos (`src/lib/data/photos.ts`) wherever
+  possible.
+- Buttons follow Notra UI's depth button (gradient face, top highlight, squircle corners)
+  made into a thick silicone key that squashes when pressed. Variants: `primary`,
+  `secondary`, `outline`.
+- The analytics prompt is a small corner card, never a page-wide banner.
 
-## The rough art system
+## Motion
 
-Reusable SVG components in `src/lib/components/art/`. The paths are hand-written with
-deliberate imperfections — don't "clean them up", and don't swap them for an icon library.
+All of it is switched off under `prefers-reduced-motion`.
 
-| Component | Notes |
+| Action / component | What it does |
 | --- | --- |
-| `RoughUnderline` | `reveal="hover"` waits for an ancestor to set `--draw: 1` (see below) |
-| `RoughCircle` | same reveal behaviour; circles a word twice, overshooting |
-| `RoughArrow` | `dir="down\|right\|swoop\|hook"`, `wiggle`, `flip` |
-| `StarDoodle` | four-pointed spark, optional `spin` |
-| `IrelandSketch` | the island, drawn from memory. Not a map UI — don't make it accurate |
-| `MapPin` | a scrawled ✕, used on the map |
-| `Tape` | torn masking tape for photos |
-| `Scribble` | `variant="wave\|loop\|cross"` |
-| `RoughFrame` | absolutely-positioned wobbly box, for framing a slot |
-| `HandNote` | a handwritten margin note, with an optional arrow |
+| `use:reveal={i}` | fades and slides an element in once, staggered by `i` |
+| `use:scrollProgress` | writes `--p` (0 → 1) as the element crosses the viewport; CSS does the rest |
+| `use:tilt={deg}` | pointer-driven 3D tilt via `--rx` / `--ry` |
+| `IrelandMap` | dots spring away from the cursor and settle back |
+| `ScrollText` | words light up one after another while scrolling |
+| `PhotoRail` | two rows of photo prints on a 3D plane that slide and flatten with scroll |
+| `Cta` | a stack of photo prints that fans out as it scrolls in |
 
-### Drawing something on as it scrolls in
+### Regenerating the map
 
-`RoughUnderline` / `RoughCircle` with `reveal="hover"` inherit a `--draw` value (0 → 1):
-
-```svelte
-<h2 use:inView>
-  Big line
-  <span class="line"><RoughUnderline reveal="hover" /></span>
-</h2>
-
-<style>
-  .line { --draw: 0; }                        /* undrawn by default   */
-  :global([data-inview]) .line { --draw: 1; } /* drawn once in view   */
-  h2:hover .line { --draw: 1; }               /* or on hover, if useful */
-</style>
-```
-
-## Photos
-
-`PhotoSlot` treats a photo like a physical object: paper border, hard shadow, a degree or
-two off straight, optional tape, handwritten caption.
-
-```svelte
-<PhotoSlot
-  src="/img/hackathon-room.jpg"
-  alt="The main room at the hackathon"
-  caption="3am, still going"
-  tilt={-1.5}
-  ratio="4 / 3"
-  tape="one"
-/>
-```
-
-Drop real files in `static/img/` and pass `src` + `alt`. **Without `src` it renders an
-honest placeholder slot** describing the photo we still need, which is how the whole site
-currently ships. Replace them in:
-
-- `src/lib/data/events.ts` — past events
-- `src/lib/data/projects.ts` — project wall
-- `OriginStory.svelte` — the clubhouse room
-- `PhotoBreak.svelte` — the full-width event photo
+`ireland-dots.ts` is a regular grid sampled from the Natural Earth 1:10m "map units"
+outlines for Ireland and Northern Ireland. Community positions come from real lat/lon in
+`communities.ts`, so adding a community only needs its coordinates.
 
 ## Content still to come
 
 Everything below is deliberately unfinished rather than invented. Search for `TODO`.
 
 - Real join / start-a-community links (`src/lib/data/site.ts` → `links`)
-- A contact email, socials and nonprofit registration details (`Footer.svelte`)
+- Socials and nonprofit registration details (`Footer.svelte`)
 - Community descriptions written by the people who run each community
 - Real member projects: name, builder, one-sentence description, photo
 - Partner names and logos — nobody gets listed until they've said yes
