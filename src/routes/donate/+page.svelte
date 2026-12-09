@@ -5,6 +5,7 @@
 
 <svelte:head>
 	<title>Donate - Innovation Ireland</title>
+	<meta name="color-scheme" content="light" />
 	<meta
 		name="description"
 		content="Support Innovation Ireland's communities, projects and events for young builders across Ireland. Donate through HCB."
@@ -63,6 +64,7 @@
 		width: 100%;
 		height: 1300px;
 		color-scheme: light;
+		background: var(--bg);
 		border: 1px solid var(--line);
 		border-radius: var(--radius);
 	}
