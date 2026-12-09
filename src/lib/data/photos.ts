@@ -82,5 +82,48 @@ export const photos = {
 		src: '/img/stripe-young-scientist.jpg',
 		alt: 'Members at the Stripe Young Scientist exhibition',
 		caption: 'off to the big one'
+	},
+	laptopSignup: {
+		src: '/img/laptop-signup.jpg',
+		alt: 'Close-up of hands on a laptop keyboard, signing up for the Hack Club Expedition hackathon',
+		caption: 'signing up'
+	},
+	portershedSpark: {
+		src: '/img/portershed-spark.jpg',
+		alt: 'Young people working on laptops at tables under a PorterShed Spark sign',
+		caption: 'heads down at PorterShed'
+	},
+	teamAtLaptop: {
+		src: '/img/team-at-laptop.jpg',
+		alt: 'Three teenagers leaning over a laptop together, smiling at what is on the screen',
+		caption: 'it works'
+	},
+	nightBuildRoom: {
+		src: '/img/night-build-room.jpg',
+		alt: 'A group of teenagers around a table of laptops in a meeting room at night, one standing and talking',
+		caption: 'late night build'
 	}
 } as const;
+
+export type PhotoKey = keyof typeof photos;
+
+/* The scrolling photo strip. Hand-picked: only shots with people building,
+   in focus and big enough to fill a tile. Entries alternate between the two
+   rows, and the middle of the list is on screen longest, so the best go there. */
+export const railPhotos: PhotoKey[] = [
+	'dayOneHeadford',
+	'futurehackJudges',
+	'galwayOpeningDay',
+	'vexSecondPlace',
+	'nightBuildRoom',
+	'teamAtLaptop',
+	'portershedSpark',
+	'laptopSignup',
+	'futurehackGroup',
+	'futurehackRoom',
+	'dayOneBuilding',
+	'stripeYoungScientist',
+	'tecsAwards',
+	'openingDayTalk',
+	'vexCompetition'
+];
