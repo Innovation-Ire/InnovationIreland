@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Button from './Button.svelte';
 	import { upcomingEvents } from '$lib/data/events';
+	import { links } from '$lib/data/site';
 	import { reveal, tilt } from '$lib/motion';
 
 	let { detailed = false }: { detailed?: boolean } = $props();
@@ -8,6 +9,13 @@
 	const external = (href: string) => /^https?:/.test(href);
 </script>
 
+{#if upcomingEvents.length === 0}
+	<div class="empty" use:reveal>
+		<p class="empty-title">Nothing announced just yet.</p>
+		<p>The next one is being planned. Join a community and you'll hear about it first.</p>
+		<Button href={links.join} variant="outline">Join a community</Button>
+	</div>
+{:else}
 <ol class="events">
 	{#each upcomingEvents as ev, i (ev.name)}
 		<li use:reveal={i}>
@@ -48,8 +56,35 @@
 		</li>
 	{/each}
 </ol>
+{/if}
 
 <style>
+	.empty {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.4rem;
+		padding: 1.75rem 2rem 1.5rem;
+		border: 1.5px dashed #bfc5c0;
+		border-radius: 16px;
+	}
+
+	.empty p {
+		margin: 0;
+		color: var(--ink-2);
+	}
+
+	.empty .empty-title {
+		color: var(--ink);
+		font-size: var(--fs-h3);
+		font-weight: 800;
+		letter-spacing: -0.02em;
+	}
+
+	.empty :global(.btn) {
+		margin-top: 0.9rem;
+	}
+
 	.events {
 		display: grid;
 		gap: 1.25rem;

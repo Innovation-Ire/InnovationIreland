@@ -80,4 +80,3 @@ Everything below is deliberately unfinished rather than invented. Search for `TO
 - Community descriptions written by the people who run each community
 - Real member projects: name, builder, one-sentence description, photo
 - Partner names and logos — nobody gets listed until they've said yes
-- The Dublin hackathon date, once it's fixed
