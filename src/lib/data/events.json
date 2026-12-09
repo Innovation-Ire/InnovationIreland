@@ -1,39 +1,46 @@
 {
 	"upcomingEvents": [
 		{
-			"name": "Innovation Galway Club Evening",
-			"city": "Galway",
-			"venue": "PorterShed",
-			"audience": "Secondary school students",
-			"when": "Friday 9 October, 3-6pm",
-			"dateNote": "",
-			"description": "Come build something. Bring a project you're already working on, start something completely new, find people to build with, or just come along and see what everyone else is making. There'll be workshops on pitching and demos throughout the evening, and experienced builders around if you need guidance. You don't need loads of experience, a team or even an idea before you arrive.",
-			"cta": "I want to be there",
-			"href": "https://luma.com/00n003fj"
-		},
-		{
-			"name": "ElevenLabs Hackathon",
-			"city": "TBC",
-			"venue": "Venue TBC",
-			"audience": "Details TBC",
-			"when": "21 November",
-			"dateNote": "More details soon",
-			"description": "A hackathon we're running with ElevenLabs. We're still pulling the details together, check back soon.",
-			"cta": "Keep me posted",
-			"href": "/communities"
-		},
-		{
 			"name": "Innovation Ireland Hackathon",
 			"city": "Dublin",
 			"venue": "Dogpatch Labs",
 			"audience": "150-200 young builders",
-			"when": "Early December",
-			"dateNote": "Date TBD",
+			"when": "Date to be announced",
+			"dateNote": "",
 			"description": "One room. Everyone who builds something in Ireland, in the same place, for a weekend. Bring an idea or find one when you get there.",
-			"cta": "I want to be there",
+			"cta": "Keep me posted",
 			"href": "/communities",
 			"pdf": "/docs/dublin-hackathon-sponsorship-pack.pdf",
 			"pdfLabel": "Sponsorship pack (PDF)"
+		}
+	],
+	"recentEvents": [
+		{
+			"name": "Expedition",
+			"date": "2026-12-04",
+			"when": "4-6 December 2026",
+			"venue": "PorterShed, Galway",
+			"with": "Hack Club",
+			"summary": "A free overnight hackathon for 13 to 18 year olds. Teenagers from around the world came to Galway to build alongside students from across Ireland.",
+			"href": "https://expedition.hackclub.com/"
+		},
+		{
+			"name": "Innovation Ireland x ElevenLabs Hackathon",
+			"date": "2026-11-21",
+			"when": "Saturday 21 November 2026",
+			"venue": "PorterShed, Galway",
+			"with": "ElevenLabs, IdeasLab and PorterShed",
+			"summary": "A day of building for under-19s around one question: how can technology make life better for young people? First place went to NEXT STEP, a tool that helps 16 year olds figure out subjects, courses and careers.",
+			"href": ""
+		},
+		{
+			"name": "Innovation Galway Club Evening",
+			"date": "2026-10-09",
+			"when": "Friday 9 October 2026",
+			"venue": "PorterShed, Galway",
+			"with": "",
+			"summary": "An evening for secondary school students to bring a project, start a new one or find people to build with, with workshops on pitching and demos.",
+			"href": ""
 		}
 	],
 	"pastEvents": [

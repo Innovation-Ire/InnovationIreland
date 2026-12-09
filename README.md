@@ -64,6 +64,13 @@ All of it is switched off under `prefers-reduced-motion`.
 outlines for Ireland and Northern Ireland. Community positions come from real lat/lon in
 `communities.ts`, so adding a community only needs its coordinates.
 
+## Events
+
+`src/lib/data/events.json` has three lists: `upcomingEvents` (the first is shown as "Next up"),
+`recentEvents` (dated write-ups of what has happened, sorted newest first) and `pastEvents`
+(the older photo gallery). When an upcoming event finishes, move it into `recentEvents`
+with its date and a line about how it went. `npm run add-event` handles the other two lists.
+
 ## Content still to come
 
 Everything below is deliberately unfinished rather than invented. Search for `TODO`.
