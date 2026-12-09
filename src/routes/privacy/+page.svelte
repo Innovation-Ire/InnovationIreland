@@ -42,6 +42,15 @@
 			<button type="button" class="inline" onclick={openConsent}>open analytics settings</button>.
 		</p>
 
+		<h2>When you join</h2>
+		<p>
+			If you fill in the <a href="/join">join form</a>, we get your first name, email, age, where
+			you're based, which community you picked, and anything else you choose to tell us. It's
+			sent to the team by email (through Resend, the service we use to send it) and only used to
+			get in touch about Innovation Ireland. We don't add you to a mailing list without asking,
+			and we never share it. Email us any time to have it deleted.
+		</p>
+
 		<h2>Who to contact</h2>
 		<p>
 			If you want to know more, or want any data linked to your visit removed, email

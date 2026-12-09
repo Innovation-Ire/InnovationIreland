@@ -84,7 +84,7 @@
 					Read the write-up
 				</Button>
 				<Button
-					href="https://www.universityofgalway.ie/Ideaslab"
+					href="https://www.universityofgalway.ie/ideaslab/"
 					variant="outline"
 					target="_blank"
 					rel="noreferrer"

@@ -8,7 +8,7 @@
 <ul class="cards">
 	{#each communities as c, i (c.id)}
 		<li use:reveal={i}>
-			<a class="card" href={links.join} use:tilt={6}>
+			<a class="card" href="{links.join}?community={c.id}" use:tilt={6}>
 				<span class="locator"><IrelandMap mini tone="light" highlight={c.id} /></span>
 				<span class="county">{c.county}</span>
 				<span class="name">{c.name}</span>

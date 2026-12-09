@@ -22,7 +22,7 @@
 	lede="Innovation Ireland isn't one organisation in Dublin that everyone else has to travel to. Young people run their own communities where they actually live: a room, a night of the week, and whatever everyone's building at the time."
 >
 	<Button href={links.join} size="lg" variant="secondary">Join a community</Button>
-	<Button href="#start-one" size="lg" variant="outline">Start one</Button>
+	<Button href={links.startCommunity} size="lg" variant="outline">Start one</Button>
 	{#snippet aside()}
 		<div class="map-panel"><IrelandMap /></div>
 	{/snippet}
@@ -43,9 +43,13 @@
 				You don't need permission, a budget or a committee. You need a room, a night and a couple
 				of people. We'll help with the rest. We've done it four times now.
 			</p>
+			<p class="how">
+				The button opens an email to the team with a few questions already in it. Fill them in
+				and send it, or write to <a href={links.contact}>{links.contactEmail}</a> yourself.
+			</p>
 			<div class="actions">
 				<Button href={links.startCommunity} size="lg">Start a community</Button>
-				<Button href={links.contact} size="lg" variant="outline">Email us first</Button>
+				<Button href={links.join} size="lg" variant="outline">Or join one</Button>
 			</div>
 		</div>
 		<figure use:reveal={1}>
@@ -87,7 +91,19 @@
 	}
 
 	.lede {
+		margin-bottom: 1rem;
+	}
+
+	.how {
 		margin-bottom: 2rem;
+		color: var(--ink-3);
+		font-size: 0.95rem;
+		max-width: 52ch;
+	}
+
+	.how a {
+		color: var(--green-ink);
+		font-weight: 600;
 	}
 
 	.actions {

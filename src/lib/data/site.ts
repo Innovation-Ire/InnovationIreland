@@ -8,16 +8,37 @@ export const nav: NavLink[] = [
 	{ label: 'About', href: '/about' }
 ];
 
-/* TODO: replace with the real join form / Discord invite when it's ready. */
+const contactEmail = 'team@innovationireland.org';
+
+/** A mailto: link to the team with the subject and body already filled in. */
+export function mailto(subject: string, body = '') {
+	const params = [`subject=${encodeURIComponent(subject)}`];
+	if (body) params.push(`body=${encodeURIComponent(body)}`);
+	return `mailto:${contactEmail}?${params.join('&')}`;
+}
+
+const startCommunityBody = `Hi Innovation Ireland,
+
+I'd like to start a community.
+
+My name:
+My age:
+Town / county:
+School (if any):
+Where we could meet (a room, a club, a library...):
+How many people might come:
+Anything else:
+`;
+
 export const links = {
-	/* TODO: point join/startCommunity at the real form or Discord invite. */
-	join: '/communities',
-	startCommunity: '/communities#start-one',
+	join: '/join',
+	startCommunity: mailto('Starting an Innovation Ireland community', startCommunityBody),
 	partner: '/partners',
+	becomePartner: mailto('Partnering with Innovation Ireland'),
 	sponsorship: '/docs/why-partner-with-innovation-ireland.pdf',
 	donate: 'https://hcb.hackclub.com/donations/start/spark-innovation-hub',
-	contact: 'mailto:team@innovationireland.org',
-	contactEmail: 'team@innovationireland.org'
+	contact: `mailto:${contactEmail}`,
+	contactEmail
 };
 
 export const proof = [

@@ -39,8 +39,8 @@ src/
 - Craft comes from real objects: photo prints with white borders, die-cut stickers,
   event tickets with a tear-off stub. Use real photos (`src/lib/data/photos.ts`) wherever
   possible.
-- Buttons follow Notra UI's depth button (gradient face, top highlight, squircle corners)
-  made into a thick silicone key that squashes when pressed. Variants: `primary`,
+- Buttons are flat, solid colour with a solid darker edge underneath, and they press down
+  into that edge when clicked. No gradients, highlights or glows. Variants: `primary`,
   `secondary`, `outline`.
 - The analytics prompt is a small corner card, never a page-wide banner.
 
@@ -71,11 +71,33 @@ outlines for Ireland and Northern Ireland. Community positions come from real la
 (the older photo gallery). When an upcoming event finishes, move it into `recentEvents`
 with its date and a line about how it went. `npm run add-event` handles the other two lists.
 
+## Join form
+
+`/join` is a real form. Submissions are checked on the server, then emailed to the team
+through [Resend](https://resend.com) when these are set in Vercel (Project → Settings →
+Environment Variables):
+
+| Variable | Required | What it is |
+| --- | --- | --- |
+| `RESEND_API_KEY` | yes | API key from Resend |
+| `JOIN_TO_EMAIL` | no | where sign-ups go, defaults to team@innovationireland.org |
+| `JOIN_FROM_EMAIL` | no | sender, defaults to `Innovation Ireland <onboarding@resend.dev>` |
+
+Resend's default sender only delivers to the email the Resend account was created with, so
+either sign up to Resend with team@innovationireland.org, or verify innovationireland.org in
+Resend and set `JOIN_FROM_EMAIL` to something like `Innovation Ireland <join@innovationireland.org>`.
+
+Without a key (or if sending fails), the form still works: the visitor gets a "Send my
+details" button that opens an email to the team with everything already filled in.
+
+"Start a community" buttons open an email to the team with a short template, built by
+`mailto()` in `src/lib/data/site.ts`.
+
 ## Content still to come
 
 Everything below is deliberately unfinished rather than invented. Search for `TODO`.
 
-- Real join / start-a-community links (`src/lib/data/site.ts` → `links`)
+- `RESEND_API_KEY` in Vercel so join sign-ups arrive automatically (see "Join form")
 - Socials and nonprofit registration details (`Footer.svelte`)
 - Community descriptions written by the people who run each community
 - Real member projects: name, builder, one-sentence description, photo

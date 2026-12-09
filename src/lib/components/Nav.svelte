@@ -31,6 +31,7 @@
 		</div>
 
 		<button
+			type="button"
 			class="burger"
 			aria-expanded={open}
 			aria-controls="mobile-nav"

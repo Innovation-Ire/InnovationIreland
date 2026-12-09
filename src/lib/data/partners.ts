@@ -30,7 +30,7 @@ export const partners: Partner[] = [
 	{
 		name: 'Patch',
 		kind: 'Sponsor & partner',
-		href: 'https://www.joinpatch.org/patch',
+		href: 'https://www.joinpatch.org/',
 		logo: '/img/partners/patch.png'
 	},
 	{
