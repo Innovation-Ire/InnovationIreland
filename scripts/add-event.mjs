@@ -62,7 +62,9 @@ function saveEvents(data) {
  *  never drift out of sync with what actually exists. */
 function loadPhotoKeys() {
 	const src = readFileSync(photosPath, 'utf-8');
-	const matches = [...src.matchAll(/^\t([a-zA-Z0-9]+): \{/gm)];
+	// only look inside `export const photos = { ... }`, not the image-loading options above it
+	const body = src.slice(src.indexOf('export const photos'));
+	const matches = [...body.matchAll(/^\t([a-zA-Z0-9]+): \{/gm)];
 	return matches.map((m) => m[1]);
 }
 
