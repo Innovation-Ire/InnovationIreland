@@ -214,6 +214,13 @@
 		const ro = new ResizeObserver(resize);
 		ro.observe(box);
 		document.fonts?.ready.then(resize);
+
+		/* browsers can throw away a canvas's pixels (backgrounded tab, GPU reset); paint it again */
+		const repaint = () => {
+			if (document.visibilityState === 'visible') resize();
+		};
+		canvas.addEventListener('contextrestored', repaint);
+		document.addEventListener('visibilitychange', repaint);
 		kick();
 
 		if (!reduce && !mini) {
@@ -227,6 +234,8 @@
 		return () => {
 			cancelAnimationFrame(raf);
 			ro.disconnect();
+			canvas.removeEventListener('contextrestored', repaint);
+			document.removeEventListener('visibilitychange', repaint);
 			window.removeEventListener('pointermove', point);
 			window.removeEventListener('pointerdown', point);
 			window.removeEventListener('pointerup', lift);

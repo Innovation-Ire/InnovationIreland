@@ -64,6 +64,20 @@ All of it is switched off under `prefers-reduced-motion`.
 outlines for Ireland and Northern Ireland. Community positions come from real lat/lon in
 `communities.ts`, so adding a community only needs its coordinates.
 
+## Photos
+
+Originals live in `src/lib/assets/photos/` (not `static/`). At build time they're resized to
+400/800/1200/1600px and converted to AVIF and WebP, and each page only downloads the size it
+needs. To add one:
+
+1. Drop the original `.jpg` into `src/lib/assets/photos/` (big is fine, it gets resized).
+2. Add an entry to `src/lib/data/photos.ts` with `src: pic('your-file.jpg')` and alt text.
+3. Show it with `<Photo photo={photos.yourKey} sizes="..." />`, where `sizes` says how wide
+   it's drawn (for example `"(max-width: 820px) 100vw, 600px"`). Don't use a plain `<img>`.
+
+The first build after adding photos takes longer (about 45 seconds for all of them) while
+the resized copies are made.
+
 ## Events
 
 `src/lib/data/events.json` has three lists: `upcomingEvents` (the first is shown as "Next up"),

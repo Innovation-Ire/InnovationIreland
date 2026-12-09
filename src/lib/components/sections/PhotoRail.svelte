@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { photos, railPhotos } from '$lib/data/photos';
 	import { scrollProgress } from '$lib/motion';
+	import Photo from '$lib/components/Photo.svelte';
+
+	const sizes = '(max-width: 846px) 220px, (max-width: 1462px) 26vw, 380px';
 
 	/* alternate between rows so neighbours in the list don't end up side by side */
 	const picked = railPhotos.map((key) => photos[key]);
@@ -11,13 +14,13 @@
 <section class="rail" use:scrollProgress aria-label="Photos from Innovation Ireland events">
 	<div class="plane">
 		<ul class="row a">
-			{#each rowA as photo (photo.src)}
-				<li><img src={photo.src} alt={photo.alt} loading="lazy" /></li>
+			{#each rowA as photo, i (i)}
+				<li><Photo {photo} {sizes} /></li>
 			{/each}
 		</ul>
 		<ul class="row b">
-			{#each rowB as photo (photo.src)}
-				<li><img src={photo.src} alt={photo.alt} loading="lazy" /></li>
+			{#each rowB as photo, i (i)}
+				<li><Photo {photo} {sizes} /></li>
 			{/each}
 		</ul>
 	</div>
@@ -75,7 +78,7 @@
 		rotate: 1deg;
 	}
 
-	img {
+	li :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;

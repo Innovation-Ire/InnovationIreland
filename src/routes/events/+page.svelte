@@ -7,6 +7,7 @@
 	import { pastEvents } from '$lib/data/events';
 	import { photos } from '$lib/data/photos';
 	import { reveal, tilt } from '$lib/motion';
+	import Photo from '$lib/components/Photo.svelte';
 </script>
 
 <svelte:head>
@@ -43,7 +44,7 @@
 			{#each pastEvents as ev, i (ev.photo)}
 				<li use:reveal={i}>
 					<div class="photo" use:tilt={6}>
-						<img src={photos[ev.photo].src} alt={photos[ev.photo].alt} loading="lazy" />
+						<Photo photo={photos[ev.photo]} sizes="(max-width: 900px) 50vw, 300px" />
 					</div>
 					<p><strong>{ev.title}</strong> <span>{ev.place}</span></p>
 				</li>
@@ -94,7 +95,7 @@
 			</div>
 		</div>
 		<div class="photo big" use:reveal={1}>
-			<img src={photos.futurehackGroup.src} alt={photos.futurehackGroup.alt} loading="lazy" />
+			<Photo photo={photos.futurehackGroup} sizes="(max-width: 900px) 100vw, 560px" />
 		</div>
 	</div>
 </section>
@@ -119,7 +120,7 @@
 		transition: transform 0.35s var(--ease);
 	}
 
-	.photo img {
+	.photo :global(img) {
 		width: 100%;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
@@ -164,7 +165,7 @@
 		gap: 0.75rem;
 	}
 
-	.big img {
+	.big :global(img) {
 		aspect-ratio: 4 / 5;
 	}
 
@@ -177,7 +178,7 @@
 			grid-template-columns: 1fr;
 		}
 
-		.big img {
+		.big :global(img) {
 			aspect-ratio: 4 / 3;
 		}
 	}

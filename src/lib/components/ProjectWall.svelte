@@ -3,6 +3,7 @@
 	import { photos } from '$lib/data/photos';
 	import { links } from '$lib/data/site';
 	import { reveal, tilt } from '$lib/motion';
+	import Photo from './Photo.svelte';
 
 	let { limit = undefined }: { limit?: number } = $props();
 
@@ -24,7 +25,7 @@
 			{:else}
 				<figure class="print" use:tilt={8}>
 					<div class="photo">
-						<img src={photos[p.photo].src} alt={photos[p.photo].alt} loading="lazy" />
+						<Photo photo={photos[p.photo]} sizes="(max-width: 560px) 90vw, (max-width: 860px) 50vw, 400px" />
 					</div>
 					<figcaption>
 						<span class="builder">{p.builder}</span>
@@ -87,7 +88,7 @@
 		background: var(--surface);
 	}
 
-	img {
+	.photo :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;

@@ -98,6 +98,16 @@ video {
 	max-width: 100%;
 }
 
+/* Optimised photos render as <picture><source><img>. Let the <img> lay out as if
+   the wrapper weren't there, and let CSS sizing win over its width/height attributes. */
+picture {
+	display: contents;
+}
+
+img {
+	height: auto;
+}
+
 ul,
 ol {
 	margin: 0;

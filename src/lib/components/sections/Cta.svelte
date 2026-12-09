@@ -3,6 +3,7 @@
 	import { links } from '$lib/data/site';
 	import { photos } from '$lib/data/photos';
 	import { scrollProgress } from '$lib/motion';
+	import Photo from '../Photo.svelte';
 
 	const cards = [
 		{ photo: photos.scifestAwards, label: 'SciFest' },
@@ -32,7 +33,7 @@
 		<div class="deck" aria-hidden="true">
 			{#each cards as card, i (card.label)}
 				<figure class="card" style:--o={i - 1}>
-					<img src={card.photo.src} alt="" loading="lazy" />
+					<Photo photo={card.photo} alt="" sizes="(max-width: 860px) 160px, 240px" />
 					<figcaption>{card.label}</figcaption>
 				</figure>
 			{/each}
@@ -103,7 +104,7 @@
 		z-index: calc(2 - var(--o) * var(--o));
 	}
 
-	.card img {
+	.card :global(img) {
 		width: 100%;
 		aspect-ratio: 4 / 5;
 		object-fit: cover;
