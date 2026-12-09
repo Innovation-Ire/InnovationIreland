@@ -1,10 +1,11 @@
 <script lang="ts">
-	import { photos } from '$lib/data/photos';
+	import { photos, railPhotos } from '$lib/data/photos';
 	import { scrollProgress } from '$lib/motion';
 
-	const all = Object.values(photos);
-	const rowA = all.slice(0, Math.ceil(all.length / 2));
-	const rowB = all.slice(Math.ceil(all.length / 2));
+	/* alternate between rows so neighbours in the list don't end up side by side */
+	const picked = railPhotos.map((key) => photos[key]);
+	const rowA = picked.filter((_, i) => i % 2 === 0);
+	const rowB = picked.filter((_, i) => i % 2 === 1);
 </script>
 
 <section class="rail" use:scrollProgress aria-label="Photos from Innovation Ireland events">
