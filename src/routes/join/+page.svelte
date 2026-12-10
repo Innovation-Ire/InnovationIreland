@@ -71,7 +71,7 @@
 					<div class="row two">
 						<label class="field">
 							<span>First name</span>
-							<input name="name" autocomplete="given-name" required value={values?.name ?? ''} aria-invalid={!!errors.name} />
+							<input name="name" autocomplete="given-name" maxlength="80" required value={values?.name ?? ''} aria-invalid={!!errors.name} />
 							{#if errors.name}<small class="err">{errors.name}</small>{/if}
 						</label>
 						<label class="field">
@@ -93,18 +93,19 @@
 
 					<label class="field">
 						<span>Email</span>
-						<input name="email" type="email" autocomplete="email" required value={values?.email ?? ''} aria-invalid={!!errors.email} />
+						<input name="email" type="email" autocomplete="email" maxlength="160" required value={values?.email ?? ''} aria-invalid={!!errors.email} />
 						{#if errors.email}<small class="err">{errors.email}</small>{/if}
 					</label>
 
 					<div class="row two">
 						<label class="field">
 							<span>Where are you based?</span>
-							<input name="location" placeholder="Town or county" required value={values?.location ?? ''} aria-invalid={!!errors.location} />
+							<input name="location" placeholder="Town or county" maxlength="80" required value={values?.location ?? ''} aria-invalid={!!errors.location} />
 							{#if errors.location}<small class="err">{errors.location}</small>{/if}
 						</label>
 						<label class="field">
 							<span>Which community?</span>
+							<span class="select-control">
 							<select name="community" required aria-invalid={!!errors.community}>
 								<option value="" disabled selected={!preselect}>Pick one</option>
 								{#each communities as c (c.id)}
@@ -112,18 +113,20 @@
 								{/each}
 								<option value="none" selected={preselect === 'none'}>None near me yet</option>
 							</select>
+								<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg>
+							</span>
 							{#if errors.community}<small class="err">{errors.community}</small>{/if}
 						</label>
 					</div>
 
 					<label class="field">
 						<span>School <span class="opt">optional</span></span>
-						<input name="school" autocomplete="organization" value={values?.school ?? ''} />
+						<input name="school" autocomplete="organization" maxlength="120" value={values?.school ?? ''} />
 					</label>
 
 					<label class="field">
 						<span>What would you like to build? <span class="opt">optional</span></span>
-						<textarea name="message" rows="4" placeholder="Robots, apps, games, no idea yet...">{values?.message ?? ''}</textarea>
+						<textarea name="message" rows="4" maxlength="1500" aria-invalid={!!errors.message} placeholder="Robots, apps, games, no idea yet...">{values?.message ?? ''}</textarea>
 						{#if errors.message}<small class="err">{errors.message}</small>{/if}
 					</label>
 
@@ -190,7 +193,7 @@
 		gap: 0.4rem;
 	}
 
-	.field > span {
+	.field > span:not(.select-control) {
 		font-weight: 700;
 		font-size: 0.95rem;
 	}
@@ -205,29 +208,126 @@
 	select,
 	textarea {
 		width: 100%;
-		padding: 0.75rem 0.9rem;
-		border: 1.5px solid #cdd2cc;
-		border-radius: 12px;
-		background: #fff;
+		min-width: 0;
+		min-height: 48px;
+		padding: 0.75rem 1rem;
+		border: 1.5px solid var(--ink-2);
+		border-bottom-width: 3px;
+		border-radius: var(--radius);
+		background: var(--surface);
 		font: inherit;
 		color: var(--ink);
-		transition: border-color 0.15s;
+		caret-color: var(--green-ink);
+		color-scheme: light;
+		transition: border-color 0.15s, background-color 0.15s;
+	}
+
+	input::placeholder,
+	textarea::placeholder {
+		color: var(--ink-3);
+		opacity: 1;
+	}
+
+	input:not([type='checkbox']):hover,
+	select:hover,
+	textarea:hover {
+		background: var(--bg);
+		border-color: var(--ink);
 	}
 
 	textarea {
 		resize: vertical;
+		min-height: 144px;
+		line-height: 1.6;
 	}
 
 	input:focus,
 	select:focus,
 	textarea:focus {
-		outline: none;
-		border-color: var(--green);
-		box-shadow: 0 0 0 3px rgba(22, 155, 98, 0.18);
+		outline: 2px solid var(--green-ink);
+		outline-offset: 3px;
+		border-color: var(--green-ink);
+		background: var(--bg);
 	}
 
-	[aria-invalid='true'] {
-		border-color: #d14b2b;
+	.select-control {
+		position: relative;
+		min-width: 0;
+	}
+
+	select {
+		appearance: none;
+		padding-right: 3rem;
+		cursor: pointer;
+	}
+
+	select:invalid {
+		color: var(--ink-2);
+	}
+
+	.select-control svg {
+		position: absolute;
+		top: 50%;
+		right: 1rem;
+		width: 20px;
+		height: 20px;
+		margin-top: -10px;
+		stroke: var(--green-ink);
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		pointer-events: none;
+	}
+
+	@supports (appearance: base-select) {
+		select,
+		select::picker(select) {
+			appearance: base-select;
+		}
+
+		select::picker-icon {
+			display: none;
+		}
+
+		select::picker(select) {
+			margin-top: 8px;
+			padding: 4px;
+			border: 1.5px solid var(--ink);
+			border-bottom-width: 3px;
+			border-radius: var(--radius);
+			background: var(--bg);
+			color: var(--ink);
+			font: inherit;
+		}
+
+		option {
+			min-height: 44px;
+			padding: 0.75rem;
+			border-radius: 4px;
+			cursor: pointer;
+		}
+
+		option:disabled {
+			display: none;
+		}
+
+		option:hover,
+		option:focus {
+			background: var(--surface);
+			outline: none;
+		}
+
+		option:checked {
+			background: var(--green-deep);
+			color: #fff;
+		}
+	}
+
+	[aria-invalid='true'],
+	[aria-invalid='true']:hover,
+	[aria-invalid='true']:focus {
+		border-color: #b53a1f;
+		outline-color: #b53a1f;
 	}
 
 	.err {
