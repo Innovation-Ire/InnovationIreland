@@ -2,6 +2,7 @@
 	import { recentEvents } from '$lib/data/events';
 	import { photos } from '$lib/data/photos';
 	import Button from './Button.svelte';
+	import Photo from './Photo.svelte';
 	import { reveal } from '$lib/motion';
 
 	let { limit = undefined }: { limit?: number } = $props();
@@ -13,8 +14,13 @@
 	{#each shown as ev, i (ev.name + ev.date)}
 		<li use:reveal={i}>
 			{#if ev.photo}
-				<img class="event-photo" src={photos[ev.photo].src} alt={photos[ev.photo].alt}
-					style:object-position={ev.photoPosition ?? 'center'} loading="lazy" />
+				<div class="event-photo">
+					<Photo
+						photo={photos[ev.photo]}
+						sizes="(max-width: 640px) 90vw, 400px"
+						position={ev.photoPosition ?? 'center'}
+					/>
+				</div>
 			{/if}
 			<span class="done">Past event</span>
 			<p class="when">{ev.when}</p>
@@ -50,11 +56,14 @@
 
 	/* a stamped "done" mark, like on a used ticket */
 	.event-photo {
+		margin: 0 0 1rem;
+	}
+
+	.event-photo :global(img) {
 		width: 100%;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
 		border-radius: var(--radius);
-		margin: 0 0 1rem;
 	}
 
 	.writeup {

@@ -6,6 +6,7 @@
 	import { timeline } from '$lib/data/site';
 	import { photos } from '$lib/data/photos';
 	import { reveal, scrollProgress, tilt } from '$lib/motion';
+	import Photo from '$lib/components/Photo.svelte';
 </script>
 
 <svelte:head>
@@ -50,13 +51,13 @@
 	<div class="wrap photos">
 		<figure use:reveal>
 			<div class="photo" use:tilt={6}>
-				<img src={photos.dayOneBuilding.src} alt={photos.dayOneBuilding.alt} loading="lazy" />
+				<Photo photo={photos.dayOneBuilding} sizes="(max-width: 820px) 100vw, 520px" />
 			</div>
 			<figcaption>The first few weeks.</figcaption>
 		</figure>
 		<figure use:reveal={1}>
 			<div class="photo" use:tilt={6}>
-				<img src={photos.moyneVilla.src} alt={photos.moyneVilla.alt} loading="lazy" />
+				<Photo photo={photos.moyneVilla} sizes="(max-width: 820px) 100vw, 720px" />
 			</div>
 			<figcaption>Moyne Villa, the club that gave us a room.</figcaption>
 		</figure>
@@ -185,7 +186,7 @@
 		transition: transform 0.35s var(--ease);
 	}
 
-	.photo img {
+	.photo :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;

@@ -2,6 +2,7 @@
 	import { projects } from '$lib/data/projects';
 	import { photos } from '$lib/data/photos';
 	import { reveal, tilt } from '$lib/motion';
+	import Photo from './Photo.svelte';
 
 	let { limit = undefined }: { limit?: number } = $props();
 
@@ -15,7 +16,7 @@
 		<li class="item" use:reveal={i % 3} style:--a="{angles[i % angles.length]}deg">
 			<figure class="print" use:tilt={8}>
 				<div class="photo">
-					<img src={photos[p.photo].src} alt={photos[p.photo].alt} loading="lazy" />
+					<Photo photo={photos[p.photo]} sizes="(max-width: 560px) 90vw, (max-width: 860px) 50vw, 400px" />
 				</div>
 				<figcaption>
 					{#if p.builder}<span class="builder">{p.builder}</span>{/if}
@@ -77,7 +78,7 @@
 		background: var(--surface);
 	}
 
-	img {
+	.photo :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;

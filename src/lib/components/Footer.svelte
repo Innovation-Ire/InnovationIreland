@@ -10,7 +10,7 @@
 		<div class="top">
 			<div class="brand">
 				<a class="logo" href="/">
-					<img src="/img/brand/mark.png" alt="" width="32" height="32" />
+					<enhanced:img src="$lib/assets/brand/mark.png?w=96;64;32" sizes="32px" alt="" />
 					<span>Innovation Ireland</span>
 				</a>
 				<p>A nonprofit community run by young people across Ireland.</p>
@@ -75,7 +75,10 @@
 		margin-bottom: 1rem;
 	}
 
-	.logo img {
+	.logo :global(img) {
+		width: 32px;
+		height: 32px;
+		object-fit: contain;
 		border-radius: 8px;
 	}
 

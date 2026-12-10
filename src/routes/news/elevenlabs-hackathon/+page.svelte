@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Button from '$lib/components/Button.svelte';
+	import Photo from '$lib/components/Photo.svelte';
 	import { photos } from '$lib/data/photos';
 
 	const photo = photos.elevenlabsHackathon;
@@ -29,7 +30,7 @@
 			west of Ireland as they experiment and build.
 		</p>
 		<div class="story-photo">
-			<img src={photo.src} alt={photo.alt} width="1200" height="900" />
+			<Photo {photo} sizes="(max-width: 900px) 100vw, 680px" priority />
 		</div>
 	</div>
 
@@ -124,7 +125,7 @@
 
 	.story-photo { padding-top: 0.5rem; }
 
-	.story-photo img {
+	.story-photo :global(img) {
 		width: 100%;
 		height: auto;
 		border-radius: var(--radius);

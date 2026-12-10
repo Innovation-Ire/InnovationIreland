@@ -4,6 +4,7 @@
 	import Sticker from '../Sticker.svelte';
 	import { photos } from '$lib/data/photos';
 	import { reveal, tilt } from '$lib/motion';
+	import Photo from '../Photo.svelte';
 </script>
 
 <section class="section story">
@@ -16,7 +17,7 @@
 		<div class="below">
 			<div class="print" use:reveal>
 				<figure class="card" use:tilt={6}>
-					<img src={photos.dayOneHeadford.src} alt={photos.dayOneHeadford.alt} loading="lazy" />
+					<Photo photo={photos.dayOneHeadford} sizes="(max-width: 760px) 100vw, 600px" />
 					<figcaption>Day one in Headford.</figcaption>
 				</figure>
 				<span class="sticker"><Sticker rotate={8} shape="circle" color="#ffd23f">Where it all started</Sticker></span>
@@ -67,7 +68,7 @@
 		transition: transform 0.4s var(--ease);
 	}
 
-	.card img {
+	.card :global(img) {
 		border-radius: 2px;
 		width: 100%;
 		aspect-ratio: 4 / 3;

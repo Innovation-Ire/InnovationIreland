@@ -7,6 +7,7 @@
 	import { photos } from '$lib/data/photos';
 	import { links } from '$lib/data/site';
 	import { reveal, tilt } from '$lib/motion';
+	import Photo from '$lib/components/Photo.svelte';
 </script>
 
 <svelte:head>
@@ -49,7 +50,7 @@
 		</div>
 		<figure use:reveal={1}>
 			<div class="photo" use:tilt={6}>
-				<img src={photos.galwayOpeningDay.src} alt={photos.galwayOpeningDay.alt} loading="lazy" />
+				<Photo photo={photos.galwayOpeningDay} sizes="(max-width: 820px) 100vw, 600px" />
 			</div>
 			<figcaption>Galway City, opening day.</figcaption>
 		</figure>
@@ -106,7 +107,7 @@
 		transition: transform 0.35s var(--ease);
 	}
 
-	.photo img {
+	.photo :global(img) {
 		width: 100%;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;

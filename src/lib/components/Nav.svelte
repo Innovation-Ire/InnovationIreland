@@ -13,7 +13,7 @@
 <header class="nav">
 	<div class="wrap bar">
 		<a class="brand" href="/">
-			<img src="/img/brand/mark.png" alt="" width="28" height="28" />
+			<enhanced:img src="$lib/assets/brand/mark.png?w=84;56;28" sizes="28px" alt="" />
 			<span>Innovation Ireland</span>
 		</a>
 
@@ -84,9 +84,10 @@
 		white-space: nowrap;
 	}
 
-	.brand img {
+	.brand :global(img) {
 		width: 28px;
 		height: 28px;
+		object-fit: contain;
 		border-radius: 7px;
 	}
 
