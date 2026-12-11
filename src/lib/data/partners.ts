@@ -50,6 +50,12 @@ export const partners: Partner[] = [
 		kind: 'Hackathon supporter',
 		href: 'https://siren.io/',
 		logo: '/img/partners/siren.png'
+	},
+	{
+		name: 'Hoplite',
+		kind: 'Supporter',
+		href: 'https://hoplite.sh/',
+		logo: '/img/partners/hoplite.svg'
 	}
 ];
 
