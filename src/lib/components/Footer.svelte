@@ -10,7 +10,7 @@
 		<div class="top">
 			<div class="brand">
 				<a class="logo" href="/">
-					<img src="/img/clover.svg" alt="" width="32" height="32" />
+					<img src="/apple-touch-icon.png" width="36" height="36" alt="" />
 					<span>Innovation Ireland</span>
 				</a>
 				<p>A nonprofit community run by young people across Ireland.</p>
@@ -76,10 +76,7 @@
 		margin-bottom: 1rem;
 	}
 
-	.logo :global(img) {
-		width: 32px;
-		height: 32px;
-		object-fit: contain;
+	.logo img {
 		border-radius: 8px;
 	}
 

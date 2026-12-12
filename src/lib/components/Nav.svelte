@@ -6,7 +6,6 @@
 	import { nav, links } from '$lib/data/site';
 
 	let open = $state(false);
-	let y = $state(0);
 	let toggle: HTMLButtonElement;
 	const home = $derived(page.url.pathname === '/');
 
@@ -16,7 +15,6 @@
 </script>
 
 <svelte:window
-	bind:scrollY={y}
 	onkeydown={(e) => {
 		if (open && e.key === 'Escape') {
 			open = false;
@@ -25,10 +23,10 @@
 	}}
 />
 
-<header class="nav" class:home class:clear={home && y < 20 && !open}>
+<header class="nav" class:home>
 	<div class="wrap bar">
 		<a class="brand" href="/">
-			<img src="/img/clover.svg" alt="" width="36" height="36" />
+			<enhanced:img src="$lib/assets/brand/mark.png?w=120;60" sizes="54px" alt="" />
 			<span>Innovation Ireland</span>
 		</a>
 
@@ -88,18 +86,7 @@
 		--sans: var(--display);
 		color: var(--ink);
 		font-family: var(--sans);
-		transition: background-color 0.25s, border-color 0.25s;
 		border-bottom: 1px solid var(--line);
-	}
-
-	.clear {
-		background: transparent;
-		border-color: transparent;
-	}
-
-	:global(body:has(.night-sky)) .clear {
-		--ink: #fff;
-		--green-ink: #73eea4;
 	}
 
 	.home .bar {
@@ -116,7 +103,6 @@
 	.brand {
 		display: flex;
 		align-items: center;
-		gap: 0.6rem;
 		font-weight: 800;
 		font-size: 1.26rem;
 		letter-spacing: -0.055em;
@@ -125,8 +111,9 @@
 	}
 
 	.brand :global(img) {
-		width: 34px;
-		height: 34px;
+		width: 54px;
+		height: auto;
+		margin-left: -18px;
 	}
 
 	.links {

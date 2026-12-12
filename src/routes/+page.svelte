@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Album from '$lib/components/sections/Album.svelte';
 	import Hero from '$lib/components/sections/Hero.svelte';
 	import Supporters from '$lib/components/sections/Supporters.svelte';
 	import Story from '$lib/components/sections/Story.svelte';
@@ -13,7 +12,6 @@
 	import { photos } from '$lib/data/photos';
 	import { links } from '$lib/data/site';
 
-	let album: Album;
 	let highlight = $state<string | null>(null);
 </script>
 
@@ -26,9 +24,8 @@
 </svelte:head>
 
 <div class="home">
-	<Hero openAlbum={() => album.open()} />
+	<Hero />
 	<Supporters />
-	<Album bind:this={album} />
 
 	<section id="communities" class="section">
 		<div class="wrap local">
@@ -36,7 +33,7 @@
 				<h2>Find your community.</h2>
 				<p class="lede">Pick a group on the map or the list to join. No experience needed.</p>
 				<ul>
-					{#each communities as community (community.id)}
+					{#each communities as community, i (community.id)}
 						<li>
 							<a
 								href="{links.join}?community={community.id}"
@@ -46,7 +43,7 @@
 								onfocus={() => (highlight = community.id)}
 								onblur={() => (highlight = null)}
 							>
-								<i aria-hidden="true" class={community.id}></i>
+								<span class="number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
 								<strong>{community.name}</strong>
 								<span>{community.county}</span>
 								<Arrow />
@@ -91,11 +88,11 @@
 
 	<Story />
 
-	<section class="join">
+	<section class="join green grid-lines">
 		<div class="wrap">
 			<h2>Come build with us.</h2>
 			<p>Free to join. No experience needed.</p>
-			<Button href={links.join} size="lg">Join the community <Arrow /></Button>
+			<Button href={links.join} variant="secondary" size="lg">Join the community <Arrow /></Button>
 		</div>
 	</section>
 </div>
@@ -157,22 +154,11 @@
 		padding-left: 0.5rem;
 	}
 
-	ul i {
-		flex: none;
-		width: clamp(2.15rem, 4.5vw, 4rem);
-		aspect-ratio: 44 / 34;
-		background: url('/img/coast/towns.png') 0 center / 400% auto;
-		image-rendering: pixelated;
-		transition: transform 0.3s var(--ease);
+	ul .number {
+		margin: 0;
+		color: var(--green-ink);
+		font: 600 0.85rem ui-monospace, monospace;
 	}
-
-	.active i {
-		transform: translateY(-5px) scale(1.1);
-	}
-
-	.ballina { background-position-x: 33.333%; }
-	.laois { background-position-x: 66.667%; }
-	.ennis { background-position-x: 100%; }
 
 	strong {
 		font-size: 1.35rem;
@@ -267,10 +253,8 @@
 	}
 
 	.join {
-		padding-block: var(--space) clamp(6rem, 10vw, 12rem);
+		padding-block: var(--space);
 		text-align: center;
-		background: #dcf5ff url('/img/coast/meadow.png') center bottom / 100% auto no-repeat;
-		image-rendering: pixelated;
 	}
 
 	.join p {
@@ -282,10 +266,6 @@
 		.local, ol {
 			grid-template-columns: 1fr;
 			gap: 2.75rem;
-		}
-
-		.join {
-			background-size: 120% auto;
 		}
 
 		ul a {
