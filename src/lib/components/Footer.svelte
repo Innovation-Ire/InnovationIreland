@@ -10,7 +10,7 @@
 		<div class="top">
 			<div class="brand">
 				<a class="logo" href="/">
-					<enhanced:img src="$lib/assets/brand/mark.png?w=96;64;32" sizes="32px" alt="" />
+					<img src="/img/clover.svg" alt="" width="32" height="32" />
 					<span>Innovation Ireland</span>
 				</a>
 				<p>A nonprofit community run by young people across Ireland.</p>
@@ -55,6 +55,7 @@
 
 <style>
 	.footer {
+		font-family: var(--display);
 		padding-top: clamp(4rem, 8vw, 6rem);
 	}
 

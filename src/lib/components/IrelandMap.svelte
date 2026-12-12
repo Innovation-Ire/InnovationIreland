@@ -102,6 +102,7 @@
 			canvas.width = Math.round(w * dpr);
 			canvas.height = Math.round(h * dpr);
 			draw();
+			kick();
 		}
 
 		function step() {
@@ -185,7 +186,8 @@
 		}
 
 		function kick() {
-			if (!raf) raf = requestAnimationFrame(loop);
+			// A zero-radius first frame would leave NaNs in the spring velocities.
+			if (!raf && layout().cell > 0) raf = requestAnimationFrame(loop);
 		}
 
 		function point(e: PointerEvent) {
@@ -221,7 +223,6 @@
 		};
 		canvas.addEventListener('contextrestored', repaint);
 		document.addEventListener('visibilitychange', repaint);
-		kick();
 
 		if (!reduce && !mini) {
 			window.addEventListener('pointermove', point, { passive: true });

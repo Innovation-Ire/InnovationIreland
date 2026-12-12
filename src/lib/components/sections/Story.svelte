@@ -1,101 +1,132 @@
 <script lang="ts">
-	import ScrollText from '../ScrollText.svelte';
+	import Arrow from '../Arrow.svelte';
 	import Button from '../Button.svelte';
+	import Photo from '../Photo.svelte';
 	import Sticker from '../Sticker.svelte';
 	import { photos } from '$lib/data/photos';
-	import { reveal, tilt } from '$lib/motion';
-	import Photo from '../Photo.svelte';
+	import { tilt } from '$lib/motion';
 </script>
 
-<section class="section story">
-	<div class="wrap">
-		<ScrollText
-			tag="h2"
-			text="Our school robotics team got shut down. So we crossed the road, asked the local football club for a room, and kept building every week. That group became Innovation Ireland."
-		/>
-
-		<div class="below">
-			<div class="print" use:reveal>
-				<figure class="card" use:tilt={6}>
-					<Photo photo={photos.dayOneHeadford} sizes="(max-width: 760px) 100vw, 600px" />
-					<figcaption>Day one in Headford.</figcaption>
-				</figure>
-				<span class="sticker"><Sticker rotate={8} shape="circle" color="#ffd23f">Where it all started</Sticker></span>
-			</div>
-			<div class="side" use:reveal={1}>
-				<p>
-					From Moyne Villa, we expanded to a second town and ran a hackathon.
-				</p>
-				<Button href="/about" variant="outline">Read the full story</Button>
-			</div>
+<section class="wrap section story">
+	<div class="prints">
+		<figure use:tilt={5}>
+			<Photo photo={photos.dayOneHeadford} sizes="(max-width: 760px) 65vw, 400px" />
+			<figcaption>Day one</figcaption>
+		</figure>
+		<figure use:tilt={5}>
+			<Photo photo={photos.vexSecondPlace} sizes="(max-width: 760px) 65vw, 400px" />
+			<figcaption>Second place at VEX Robotics</figcaption>
+		</figure>
+		<div class="sticker"><Sticker rotate={-6} color="#ffda58">Co. Galway</Sticker></div>
+	</div>
+	<div>
+		<h2>One room.<br />One plug socket.</h2>
+		<p class="lede">
+			When our school robotics team shut down, we crossed the road and asked Moyne Villa
+			football club for a room. We brought our projects along every week. That little group
+			in Headford became Innovation Ireland.
+		</p>
+		<div class="links">
+			<Button variant="outline" href="/about">Our story <Arrow /></Button>
+			<a href="/projects">See member projects <Arrow /></a>
 		</div>
 	</div>
 </section>
 
 <style>
-	.story :global(.scroll-text) {
-		max-width: 24ch;
-	}
-
-	.below {
+	.story {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: clamp(2rem, 6vw, 5rem);
-		align-items: end;
-		margin-top: clamp(3rem, 6vw, 5rem);
+		grid-template-columns: 1.1fr 1fr;
+		align-items: center;
+		gap: clamp(3rem, 8vw, 7rem);
 	}
 
-	.print {
+	.lede {
+		margin-block: 1.5rem 2rem;
+	}
+
+	.links, .links > a:not(:global(.btn)) {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 1.2rem;
+	}
+
+	.links > a:not(:global(.btn)) {
+		font-size: 1rem;
+		font-weight: 700;
+		text-decoration: none;
+		gap: 0.45rem;
+		color: var(--green-ink);
+	}
+
+	.links a:hover {
+		color: var(--ink);
+	}
+
+	.prints {
 		position: relative;
+		aspect-ratio: 1.35;
 	}
 
-	.sticker {
+	figure {
 		position: absolute;
-		top: -1.75rem;
-		right: -1rem;
-	}
-
-	.card {
+		top: 1%;
+		left: 3%;
+		width: 65%;
 		margin: 0;
-		padding: 0.75rem 0.75rem 1rem;
-		background: #fff;
+		background: white;
+		padding: 2%;
 		border-radius: 4px;
-		box-shadow:
-			0 0 0 1px rgba(0, 0, 0, 0.05),
-			0 18px 34px -18px rgba(0, 0, 0, 0.4);
-		rotate: -1.5deg;
+		box-shadow: 0 8px 25px #082d281c, 0 0 0 1px #082d280f;
+		rotate: -7deg;
 		transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-		transition: transform 0.4s var(--ease);
 	}
 
-	.card :global(img) {
-		border-radius: 2px;
-		width: 100%;
+	figure + figure {
+		top: auto;
+		bottom: 0;
+		left: 34%;
+		rotate: 6deg;
+	}
+
+	figure:hover {
+		z-index: 1;
+	}
+
+	figure :global(img) {
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
 	}
 
 	figcaption {
-		margin-top: 0.75rem;
-		font-size: 0.9rem;
-		color: var(--ink-3);
+		padding: 0.6rem 0 0.2rem;
+		font-size: clamp(0.64rem, 1.2vw, 0.9rem);
+		font-weight: 600;
+		text-align: center;
 	}
 
-	.side p {
-		color: var(--ink-2);
-		font-size: var(--fs-lg);
-		max-width: 38ch;
-		margin-bottom: 1.75rem;
+	figure:first-child figcaption {
+		text-align: left;
+		padding-left: 8%;
+	}
+
+	.sticker {
+		position: absolute;
+		top: 1%;
+		left: 43%;
+		z-index: 2;
 	}
 
 	@media (max-width: 760px) {
-		.below {
+		.story {
 			grid-template-columns: 1fr;
 		}
 
-		.sticker {
-			top: -2.25rem;
-			right: 0.25rem;
+		.prints {
+			max-width: 30rem;
+			width: 100%;
+			margin-inline: auto;
 		}
 	}
 </style>

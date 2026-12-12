@@ -1,104 +1,265 @@
 <script lang="ts">
 	import Hero from '$lib/components/sections/Hero.svelte';
-	import PhotoRail from '$lib/components/sections/PhotoRail.svelte';
+	import Supporters from '$lib/components/sections/Supporters.svelte';
 	import Story from '$lib/components/sections/Story.svelte';
-	import Cta from '$lib/components/sections/Cta.svelte';
-	import CommunityCards from '$lib/components/CommunityCards.svelte';
+	import IrelandMap from '$lib/components/IrelandMap.svelte';
 	import EventList from '$lib/components/EventList.svelte';
-	import RecentEvents from '$lib/components/RecentEvents.svelte';
-	import ProjectWall from '$lib/components/ProjectWall.svelte';
-	import PartnerLogos from '$lib/components/PartnerLogos.svelte';
+	import Photo from '$lib/components/Photo.svelte';
 	import Button from '$lib/components/Button.svelte';
-	import { reveal } from '$lib/motion';
+	import Arrow from '$lib/components/Arrow.svelte';
+	import { communities } from '$lib/data/communities';
+	import { recentEvents, upcomingEvents } from '$lib/data/events';
+	import { photos } from '$lib/data/photos';
+	import { links } from '$lib/data/site';
 </script>
 
 <svelte:head>
-	<title>Innovation Ireland - Ireland's community for young people who build</title>
+	<title>Innovation Ireland – Ireland’s home for young builders</title>
 	<meta
 		name="description"
-		content="Innovation Ireland is a nonprofit community of 100+ young builders across Ireland. Local communities, hackathons, workshops and student-led projects."
+		content="Innovation Ireland is a nonprofit community of 100+ young builders across Ireland. Join a local community, build projects and take part in hackathons."
 	/>
 </svelte:head>
 
-<Hero />
-<PhotoRail />
-<Story />
+<div class="home">
+	<Hero />
+	<Supporters />
 
-<section class="section">
-	<div class="wrap">
-		<div class="head">
-			<div use:reveal>
-				<h2>Local communities.</h2>
+	<section id="communities" class="section">
+		<div class="wrap local">
+			<div>
+				<h2>Find your community.</h2>
+				<p class="lede">Join a group near you. No experience needed.</p>
+				<ul>
+					{#each communities as community (community.id)}
+						<li>
+							<a href="{links.join}?community={community.id}">
+								<strong>{community.name}</strong>
+								<span>{community.county}</span>
+								<Arrow />
+							</a>
+						</li>
+					{/each}
+				</ul>
+				<p class="start">No group nearby? <a href={links.startCommunity}>Start a community <Arrow /></a></p>
 			</div>
-			<p class="lede" use:reveal={1}>
-				Young people run local groups across Ireland.
-			</p>
+			<div class="island"><IrelandMap tone="light" /></div>
 		</div>
-		<CommunityCards />
-	</div>
-</section>
+	</section>
 
-<section class="section tint">
-	<div class="wrap">
-		<div class="head">
-			<div use:reveal>
-				<h2>Events.</h2>
+	<section class="section events tint">
+		<div class="wrap">
+			<div class="title">
+				<h2>{upcomingEvents.length ? 'Upcoming events.' : 'Recent events.'}</h2>
+				<Button variant="outline" href="/events">All events <Arrow /></Button>
 			</div>
-			<div class="head-side" use:reveal={1}>
-				<p class="lede">Hackathons, workshops and build days, open to anyone who wants to make things.</p>
-				<Button href="/events" variant="outline">All events</Button>
-			</div>
+			{#if upcomingEvents.length}
+				<EventList />
+			{:else}
+				<ol>
+					{#each recentEvents.slice(0, 3) as event (event.date + event.name)}
+						<li>
+							<a href={event.writeup || event.href || '/events'}>
+								{#if event.photo}
+									<div class="photo">
+										<Photo photo={photos[event.photo]} sizes="(max-width: 760px) 95vw, 400px" position={event.photoPosition} />
+									</div>
+								{/if}
+								<time datetime={event.date}>{event.when}</time>
+								<h3>{event.name} <Arrow /></h3>
+								<p>{event.venue}</p>
+							</a>
+						</li>
+					{/each}
+				</ol>
+			{/if}
 		</div>
-		<EventList />
-		<h3 class="sub" use:reveal>Recently</h3>
-		<RecentEvents limit={2} />
-	</div>
-</section>
+	</section>
 
-<section class="section">
-	<div class="wrap">
-		<div class="head">
-			<div use:reveal>
-				<h2>What our members are building.</h2>
-			</div>
-			<div class="head-side" use:reveal={1}>
-				<p class="lede">
-					Projects and competition results from VEX Robotics, SciFest and more.
-				</p>
-				<Button href="/projects" variant="outline">See the projects</Button>
-			</div>
+	<Story />
+
+	<section class="join">
+		<div class="wrap">
+			<h2>Come build with us.</h2>
+			<p>Free to join. No experience needed.</p>
+			<Button href={links.join} size="lg">Join the community <Arrow /></Button>
 		</div>
-		<ProjectWall limit={3} />
-	</div>
-</section>
-
-<section class="section">
-	<div class="wrap">
-		<div class="head">
-			<div use:reveal>
-				<h2>Our supporters.</h2>
-			</div>
-			<div class="head-side" use:reveal={1}>
-				<p class="lede">Our partners provide venues, equipment, mentoring and event funding.</p>
-				<Button href="/partners" variant="outline">Partner with us</Button>
-			</div>
-		</div>
-		<PartnerLogos />
-	</div>
-</section>
-
-<Cta />
+	</section>
+</div>
 
 <style>
-	.sub {
-		margin: clamp(2.5rem, 5vw, 3.5rem) 0 1.25rem;
-		font-size: var(--fs-h3);
+	.home {
+		--sans: var(--display);
+		--ink: #09271e;
+		--ink-2: #38534b;
+		--green: #00834a;
+		--green-deep: #005533;
+		--line: #dbe7e2;
+		--space: clamp(4rem, 7vw, 7rem);
+		font-family: var(--sans);
+		color: var(--ink);
 	}
 
-	.head-side {
+	.home :global(h2) {
+		font-size: clamp(2.45rem, 4.1vw, 4rem);
+		letter-spacing: -0.06em;
+	}
+
+	#communities {
+		border-top: 1px solid var(--line);
+		scroll-margin-top: clamp(68px, 6.5vw, 96px);
+	}
+
+	.local {
+		display: grid;
+		grid-template-columns: 1.1fr 1fr;
+		gap: 5vw;
+		align-items: center;
+	}
+
+	.lede {
+		margin-block: 1.25rem 2rem;
+	}
+
+	.island {
+		height: clamp(26rem, 38vw, 35rem);
+	}
+
+	ul {
+		border-top: 1px solid var(--line);
+	}
+
+	ul a {
 		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 1.25rem;
+		align-items: center;
+		gap: 1rem;
+		padding: 1.25rem 0;
+		border-bottom: 1px solid var(--line);
+		text-decoration: none;
+		transition: color 0.2s, padding 0.2s;
+	}
+
+	ul a:hover {
+		color: var(--green);
+		padding-left: 0.5rem;
+	}
+
+	strong {
+		font-size: 1.35rem;
+		letter-spacing: -0.03em;
+	}
+
+	ul span {
+		margin-left: auto;
+		color: var(--ink-2);
+		font-size: 0.95rem;
+	}
+
+	.start {
+		margin: 1.5rem 0 0;
+	}
+
+	.start a {
+		display: inline-flex;
+		gap: 0.35rem;
+		align-items: center;
+		color: var(--green-ink);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.events {
+		background-color: #ebf8ff;
+		--minor: #00506d08;
+		--major: #00506d09;
+	}
+
+	.title, h3 {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.title {
+		margin-bottom: 2.5rem;
+		flex-wrap: wrap;
+	}
+
+	ol {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.5rem;
+	}
+
+	ol a {
+		display: block;
+		text-decoration: none;
+	}
+
+	.photo {
+		border-radius: 14px;
+		overflow: hidden;
+		margin-bottom: 1.25rem;
+	}
+
+	.photo :global(img) {
+		aspect-ratio: 3 / 2;
+		width: 100%;
+		object-fit: cover;
+		transition: scale 0.45s var(--ease);
+	}
+
+	ol a:hover :global(img) {
+		scale: 1.06;
+	}
+
+	time {
+		color: var(--green-ink);
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
+
+	h3 {
+		margin: 0.5rem 0;
+		letter-spacing: -0.04em;
+	}
+
+	h3 :global(svg) {
+		flex-shrink: 0;
+		rotate: -45deg;
+	}
+
+	ol p {
+		color: var(--ink-2);
+		font-size: 1rem;
+		margin: 0;
+	}
+
+	.join {
+		padding-block: var(--space) clamp(6rem, 10vw, 12rem);
+		text-align: center;
+		background: #dcf5ff url('/img/coast/meadow.png') center bottom / 100% auto no-repeat;
+		image-rendering: pixelated;
+	}
+
+	.join p {
+		font-size: var(--fs-lg);
+		margin: 1rem 0 1.75rem;
+	}
+
+	@media (max-width: 760px) {
+		.local, ol {
+			grid-template-columns: 1fr;
+			gap: 2.75rem;
+		}
+
+		.join {
+			background-size: 120% auto;
+		}
+
+		.island {
+			height: min(105vw, 26rem);
+		}
 	}
 </style>

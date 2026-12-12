@@ -1,3 +1,5 @@
+@import '@fontsource-variable/dm-sans';
+
 :root {
 	--bg: #ffffff;
 	--surface: #f3f4f2;
@@ -15,6 +17,7 @@
 	--green-deep: #0b5e3a;
 	--orange: #ff883e;
 
+	--display: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
 	--sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
 	--fs-sm: 0.875rem;
