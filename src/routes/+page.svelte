@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Album from '$lib/components/sections/Album.svelte';
 	import Hero from '$lib/components/sections/Hero.svelte';
 	import Supporters from '$lib/components/sections/Supporters.svelte';
 	import Story from '$lib/components/sections/Story.svelte';
@@ -11,6 +12,9 @@
 	import { recentEvents, upcomingEvents } from '$lib/data/events';
 	import { photos } from '$lib/data/photos';
 	import { links } from '$lib/data/site';
+
+	let album: Album;
+	let highlight = $state<string | null>(null);
 </script>
 
 <svelte:head>
@@ -22,18 +26,27 @@
 </svelte:head>
 
 <div class="home">
-	<Hero />
+	<Hero openAlbum={() => album.open()} />
 	<Supporters />
+	<Album bind:this={album} />
 
 	<section id="communities" class="section">
 		<div class="wrap local">
 			<div>
 				<h2>Find your community.</h2>
-				<p class="lede">Join a group near you. No experience needed.</p>
+				<p class="lede">Pick a group on the map or the list to join. No experience needed.</p>
 				<ul>
 					{#each communities as community (community.id)}
 						<li>
-							<a href="{links.join}?community={community.id}">
+							<a
+								href="{links.join}?community={community.id}"
+								class:active={highlight === community.id}
+								onpointerenter={() => (highlight = community.id)}
+								onpointerleave={() => (highlight = null)}
+								onfocus={() => (highlight = community.id)}
+								onblur={() => (highlight = null)}
+							>
+								<i aria-hidden="true" class={community.id}></i>
 								<strong>{community.name}</strong>
 								<span>{community.county}</span>
 								<Arrow />
@@ -43,7 +56,7 @@
 				</ul>
 				<p class="start">No group nearby? <a href={links.startCommunity}>Start a community <Arrow /></a></p>
 			</div>
-			<div class="island"><IrelandMap tone="light" /></div>
+			<div class="island"><IrelandMap tone="light" linked bind:highlight /></div>
 		</div>
 	</section>
 
@@ -106,7 +119,7 @@
 	}
 
 	#communities {
-		border-top: 1px solid var(--line);
+		padding-top: clamp(2.5rem, 4vw, 4rem);
 		scroll-margin-top: clamp(68px, 6.5vw, 96px);
 	}
 
@@ -133,16 +146,33 @@
 		display: flex;
 		align-items: center;
 		gap: 1rem;
-		padding: 1.25rem 0;
+		padding: 0.875rem 0;
 		border-bottom: 1px solid var(--line);
 		text-decoration: none;
 		transition: color 0.2s, padding 0.2s;
 	}
 
-	ul a:hover {
-		color: var(--green);
+	ul a.active {
+		color: var(--green-ink);
 		padding-left: 0.5rem;
 	}
+
+	ul i {
+		flex: none;
+		width: clamp(2.15rem, 4.5vw, 4rem);
+		aspect-ratio: 44 / 34;
+		background: url('/img/coast/towns.png') 0 center / 400% auto;
+		image-rendering: pixelated;
+		transition: transform 0.3s var(--ease);
+	}
+
+	.active i {
+		transform: translateY(-5px) scale(1.1);
+	}
+
+	.ballina { background-position-x: 33.333%; }
+	.laois { background-position-x: 66.667%; }
+	.ennis { background-position-x: 100%; }
 
 	strong {
 		font-size: 1.35rem;
@@ -256,6 +286,18 @@
 
 		.join {
 			background-size: 120% auto;
+		}
+
+		ul a {
+			gap: 0.6rem;
+		}
+
+		strong {
+			font-size: 1.12rem;
+		}
+
+		ul span {
+			font-size: 0.82rem;
 		}
 
 		.island {

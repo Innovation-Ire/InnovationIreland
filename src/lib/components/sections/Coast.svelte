@@ -1,5 +1,5 @@
 <script lang="ts">
-	let { night = $bindable(false) }: { night: boolean } = $props();
+	let { night = $bindable(false), openAlbum }: { night: boolean; openAlbum: () => void } = $props();
 
 	function hop(event: MouseEvent) {
 		const sheep = event.currentTarget as HTMLButtonElement;
@@ -18,6 +18,9 @@
 </script>
 
 <div class="scene" class:night>
+	<button class="orb" aria-label={night ? 'Switch to daylight' : 'Switch to night'} onclick={() => (night = !night)}>
+		<img src="/img/coast/{night ? 'moon' : 'sun'}.png" alt="" />
+	</button>
 	<div class="sky" aria-hidden="true">
 		<img class="west" src="/img/coast/cloud-1.png" alt="" />
 		<img class="east" src="/img/coast/cloud-2.png" alt="" />
@@ -29,10 +32,19 @@
 			<img src="/img/coast/gull.png" alt="" />
 		</div>
 	</div>
+	<button class="balloon" aria-label="Open community photo album" aria-haspopup="dialog" onclick={openAlbum}>
+		<img src="/img/coast/balloon.png" alt="" />
+		<span>Photo album</span>
+	</button>
 	<div class="shore">
 		<div class="land"></div>
 		<div class="lights"></div>
 		<div class="pole"></div>
+		<div class="glints" aria-hidden="true">
+			{#each [[39, 75], [53, 63], [61, 80], [45, 90], [57, 85], [46, 68]] as [x, y], i}
+				<span style:left="{x}%" style:top="{y}%" style:animation-delay="{-0.67 * i}s"></span>
+			{/each}
+		</div>
 		<img class="boat" src="/img/coast/boat.png" alt="" />
 		<button class="beacon" aria-label="Night on the coast" aria-pressed={night} onclick={() => (night = !night)}>
 			<span>{night ? 'Back to daylight' : 'Light up the coast'}</span>
@@ -59,6 +71,11 @@
 		image-rendering: pixelated;
 	}
 
+	.sky {
+		transform: translate(calc((50% - var(--mx, 50%)) * 0.022), calc((50% - var(--my, 50%)) * 0.016));
+		transition: transform 0.7s ease-out;
+	}
+
 	.sky > img, .birds {
 		position: absolute;
 		animation: drift 20s ease-in-out infinite alternate;
@@ -72,15 +89,15 @@
 
 	.sky .east {
 		width: min(17%, 340px);
-		top: 15%;
-		right: 0;
+		top: 20%;
+		right: -3%;
 		animation-delay: -14s;
 	}
 
 	.wisp {
 		width: 10%;
-		top: 42%;
-		left: 13%;
+		top: 45%;
+		left: 6%;
 		animation-delay: -8s;
 	}
 
@@ -187,6 +204,56 @@
 		cursor: pointer;
 	}
 
+	.orb {
+		top: 13.5%;
+		right: 10%;
+		width: clamp(72px, 7.8vw, 142px);
+	}
+
+	.orb img, .balloon img {
+		width: 100%;
+		transition: scale 0.4s var(--ease), rotate 0.4s var(--ease);
+	}
+
+	.orb:is(:hover, :focus-visible) img {
+		scale: 1.12;
+		rotate: 18deg;
+	}
+
+	.balloon {
+		left: 13.6%;
+		top: 28%;
+		width: min(7.6vw, 8rem);
+		animation: float 6s ease-in-out infinite alternate;
+	}
+
+	@keyframes float {
+		from { translate: -6% 0; rotate: -3deg; }
+		to { translate: 5% -10%; rotate: 3deg; }
+	}
+
+	.balloon:is(:hover, :focus-visible) {
+		animation-play-state: paused;
+	}
+
+	.balloon:is(:hover, :focus-visible) img {
+		scale: 1.08;
+	}
+
+	.glints span {
+		position: absolute;
+		width: 1%;
+		aspect-ratio: 1;
+		clip-path: polygon(40% 0, 60% 0, 60% 40%, 100% 40%, 100% 60%, 60% 60%, 60% 100%, 40% 100%, 40% 60%, 0 60%, 0 40%, 40% 40%);
+		background: #fff;
+		animation: glint 3.1s ease-in-out infinite;
+	}
+
+	@keyframes glint {
+		0%, 45%, 100% { opacity: 0; scale: 0.5; }
+		22% { opacity: 1; scale: 1.25; }
+	}
+
 	.beacon {
 		bottom: 52%;
 		left: 8.7%;
@@ -194,7 +261,7 @@
 		width: 5.3%;
 	}
 
-	.beacon span {
+	.beacon span, .balloon span {
 		position: absolute;
 		top: 10%;
 		left: 95%;
@@ -210,7 +277,13 @@
 		pointer-events: none;
 	}
 
-	.beacon:is(:hover, :focus-visible) span {
+	.balloon span {
+		top: 106%;
+		left: 50%;
+		translate: -50%;
+	}
+
+	:is(.beacon, .balloon):is(:hover, :focus-visible) span {
 		opacity: 1;
 	}
 
@@ -268,6 +341,30 @@
 		bottom: 19%;
 	}
 
+	.night .beacon::after {
+		content: '';
+		position: absolute;
+		top: 17%;
+		left: 50%;
+		width: 320%;
+		height: 32%;
+		transform-origin: 0 50%;
+		translate: 0 -50%;
+		clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%);
+		background: linear-gradient(90deg, #fff8acb0, transparent);
+		animation: sweep 6s ease-in-out infinite alternate;
+		pointer-events: none;
+	}
+
+	@keyframes sweep {
+		from { rotate: -17deg; }
+		to { rotate: 18deg; }
+	}
+
+	.night .balloon img {
+		filter: brightness(0.85) drop-shadow(0 0 12px #ffc76c33);
+	}
+
 	.night .sky::before {
 		content: '';
 		position: absolute;
@@ -300,8 +397,18 @@
 		}
 
 		.sky .east {
-			top: 12%;
-			right: -3%;
+			top: 21%;
+			right: -5%;
+		}
+
+		.balloon {
+			left: 9%;
+			top: 29%;
+		}
+
+		.orb {
+			top: 15%;
+			right: 7%;
 		}
 
 		.sky .wisp {
@@ -316,6 +423,25 @@
 	}
 
 	@media (max-width: 680px) {
+		.orb {
+			right: 16%;
+			top: 4.35rem;
+			width: 3.65rem;
+		}
+
+		.balloon {
+			left: 28%;
+			top: auto;
+			bottom: 37vw;
+			width: clamp(38px, 10vw, 60px);
+		}
+
+		.balloon span {
+			top: 32%;
+			left: 110%;
+			translate: none;
+		}
+
 		.shore {
 			aspect-ratio: 340 / 154;
 		}
@@ -365,14 +491,15 @@
 		}
 
 		.sky .west {
-			top: 10%;
+			top: 4.5rem;
 			left: -8%;
 			width: min(32%, 146px);
 		}
 
 		.sky .east {
-			top: 10%;
-			width: min(24%, 122px);
+			top: 5.3rem;
+			right: 1%;
+			width: min(23%, 104px);
 		}
 
 		.sky .wisp {
@@ -397,7 +524,11 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.scene *, .pole::after {
+		.sky {
+			transform: none;
+		}
+
+		.scene *, .pole::after, .night .beacon::after {
 			animation: none;
 		}
 	}

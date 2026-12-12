@@ -1,14 +1,16 @@
 <script lang="ts">
 	import Arrow from '../Arrow.svelte';
 	import Button from '../Button.svelte';
+	import { tilt } from '$lib/motion';
 	import Coast from './Coast.svelte';
 	import { links, memberCount } from '$lib/data/site';
 	import { communities } from '$lib/data/communities';
 
+	let { openAlbum }: { openAlbum: () => void } = $props();
 	let night = $state(false);
 </script>
 
-<section class="hero" class:night-sky={night} aria-labelledby="intro">
+<section class="hero" use:tilt={8} class:night-sky={night} aria-labelledby="intro">
 	<div class="copy">
 		<h1 id="intro">Ireland’s home for<br /><span>young builders.</span></h1>
 		<p>
@@ -34,7 +36,7 @@
 			<span><strong>{memberCount}</strong> members across <strong>{communities.length}</strong> communities</span>
 		</a>
 	</div>
-	<Coast bind:night />
+	<Coast bind:night {openAlbum} />
 </section>
 
 <style>
@@ -71,6 +73,8 @@
 	}
 
 	h1 {
+		width: fit-content;
+		margin-inline: auto;
 		color: var(--title);
 		font-size: clamp(2rem, 7.1vw, 7.35rem);
 		font-weight: 850;
@@ -169,7 +173,7 @@
 
 	@media (max-width: 680px) {
 		.copy {
-			padding: 8.3rem 0.8rem max(11rem, 52vw);
+			padding: 8.3rem 0.8rem max(13rem, 61vw);
 		}
 
 		h1 {

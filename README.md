@@ -25,7 +25,7 @@ src/
       Nav  Footer  Button  Sticker  PageHero  ConsentToast
       IrelandMap              interactive pixel map (`tone` dark/light, `mini` locator mode)
       CommunityCards  EventList  ProjectWall  PartnerLogos  ScrollText
-      sections/               Hero, Coast, Supporters, Story, PhotoRail, Cta
+      sections/               Hero, Coast, Supporters, Album, Story, PhotoRail, Cta
   routes/                     one folder per page
 ```
 
@@ -55,8 +55,9 @@ All of it is switched off under `prefers-reduced-motion`.
 | `use:reveal={i}` | fades and slides an element in once, staggered by `i` |
 | `use:scrollProgress` | writes `--p` (0 → 1) as the element crosses the viewport; CSS does the rest |
 | `use:tilt={deg}` | pointer-driven 3D tilt via `--rx` / `--ry` |
-| `Coast` | drifting clouds, sailboat and waving flag; the lighthouse switches day/night and the sheep jump on click |
-| `IrelandMap` | square-pixel map; pixels near the cursor (or a tap) glow and grow, then fade back on a spring |
+| `Coast` | the sky follows the pointer, the sun and lighthouse toggle night, and the balloon opens the album |
+| `Album` | photo prints open a full-size gallery with arrow-key and swipe navigation |
+| `IrelandMap` | spring-animated pixels; in linked mode the town labels and join links highlight each other |
 | `ScrollText` | words light up one after another while scrolling |
 | `PhotoRail` | two rows of photo prints on a 3D plane that slide and flatten with scroll |
 | `Cta` | a stack of photo prints that fans out as it scrolls in |

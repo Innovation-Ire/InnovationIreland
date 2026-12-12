@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { links } from '$lib/data/site';
 	import { grid, dots } from '$lib/data/ireland-dots';
 	import { communities, origin } from '$lib/data/communities';
 
@@ -8,17 +9,20 @@
 		tone = 'dark',
 		/* mini: small static locator with one community highlighted, no labels */
 		mini = false,
-		highlight = null,
+		highlight = $bindable(null),
+		linked = false,
 		class: className = ''
 	}: {
 		tone?: 'dark' | 'light';
 		mini?: boolean;
 		highlight?: string | null;
+		linked?: boolean;
 		class?: string;
 	} = $props();
 
 	let box: HTMLDivElement;
 	let canvas: HTMLCanvasElement;
+	let frame = $state({ cell: 0, x0: 0, y0: 0 });
 
 	const toGrid = (lat: number, lon: number): [number, number] => [
 		Math.round(((lon - grid.minLon) * grid.cosLat) / grid.step),
@@ -101,6 +105,7 @@
 			h = r.height;
 			canvas.width = Math.round(w * dpr);
 			canvas.height = Math.round(h * dpr);
+			if (linked) frame = layout();
 			draw();
 			kick();
 		}
@@ -150,6 +155,8 @@
 				}
 				ctx.fillRect(x0 + q * cell - s / 2, y0 + r * cell - s / 2, s, s);
 			}
+
+			if (linked) return;
 
 			const font = Math.round(Math.max(12, Math.min(15, cell * 1.35)));
 			ctx.font = `700 ${font}px "Schibsted Grotesk", system-ui, sans-serif`;
@@ -246,8 +253,29 @@
 	});
 </script>
 
-<div class="map {className}" class:mini bind:this={box} role="img" aria-label={description}>
+<div class="map {className}" class:mini bind:this={box} role={linked ? 'group' : 'img'} aria-label={description}>
 	<canvas bind:this={canvas}></canvas>
+	{#if linked && frame.cell}
+		{#each pins as pin (pin.id)}
+			<a
+				class="pin"
+				class:left={pin.origin || pin.id === 'ennis'}
+				class:origin={pin.origin}
+				class:galway={pin.id === 'galway-city'}
+				class:active={pin.id === highlight}
+				href={pin.origin ? '/about' : `${links.join}?community=${pin.id}`}
+				aria-label={pin.origin ? 'How we started in Headford' : `Join ${pin.name}`}
+				style:left="{frame.x0 + pin.q * frame.cell}px"
+				style:top="{frame.y0 + pin.r * frame.cell}px"
+				onpointerenter={() => (highlight = pin.id)}
+				onpointerleave={() => (highlight = null)}
+				onfocus={() => (highlight = pin.id)}
+				onblur={() => (highlight = null)}
+			>
+				<span>{pin.name}{#if pin.origin}<small>Our story</small>{/if}</span>
+			</a>
+		{/each}
+	{/if}
 </div>
 
 <style>
@@ -256,6 +284,78 @@
 		width: 100%;
 		height: 100%;
 		min-height: 320px;
+	}
+
+	.pin {
+		position: absolute;
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		translate: -7px -50%;
+		text-decoration: none;
+		font-size: clamp(0.7rem, 1.1vw, 0.95rem);
+		white-space: nowrap;
+		font-weight: 750;
+	}
+
+	.left {
+		translate: calc(-100% + 7px) -50%;
+		flex-direction: row-reverse;
+	}
+
+	.pin::before {
+		content: '';
+		width: 14px;
+		height: 14px;
+		background: #ff752c;
+		box-shadow: 0 0 0 2px #fff;
+	}
+
+	.origin::before {
+		background: #ffcf29;
+	}
+
+	.pin span {
+		color: #fff;
+		background: #093529;
+		border-radius: 6px;
+		padding: 0.3em 0.65em;
+		box-shadow: 0 2px #06271e;
+		transition: transform 0.25s var(--ease);
+	}
+
+	.origin span {
+		background: #fff9dd;
+		color: #093529;
+		text-align: center;
+		border: 1px solid #193829;
+	}
+
+	small {
+		display: block;
+		font-weight: 550;
+		line-height: 1.1;
+	}
+
+	@media (max-width: 370px) {
+		.galway span {
+			position: relative;
+			bottom: 8px;
+		}
+	}
+
+	.active {
+		z-index: 1;
+	}
+
+	.active span {
+		transform: translateY(-3px) rotate(-3deg);
+		background: #ffdb56;
+		color: #112820;
+	}
+
+	.active::before {
+		box-shadow: 0 0 0 3px white, 0 0 0 8px #ff752c55;
 	}
 
 	.mini {
