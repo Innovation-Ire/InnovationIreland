@@ -15,7 +15,7 @@ No auth, no database, no admin — all content lives in typed arrays under `src/
 
 ```
 src/
-  app.css                     design tokens, layout helpers, reveal animation
+  app.css                     design tokens, DM Sans, layout helpers, reveal animation
   app.html                    font (Schibsted Grotesk)
   lib/
     motion.ts                 reveal / scrollProgress / tilt actions
@@ -25,7 +25,7 @@ src/
       Nav  Footer  Button  Sticker  PageHero  ConsentToast
       IrelandMap              interactive pixel map (`tone` dark/light, `mini` locator mode)
       CommunityCards  EventList  ProjectWall  PartnerLogos  ScrollText
-      sections/               homepage-only sections (Hero, PhotoRail, Story, Cta)
+      sections/               Hero, Coast, Supporters, Album, Story, PhotoRail, Cta
   routes/                     one folder per page
 ```
 
@@ -33,7 +33,9 @@ src/
 
 - White page, near-black ink, Irish flag green `--green` as the main colour, orange
   `--orange` and yellow only for stickers and small accents.
-- Page headers are full-bleed flag green on graph-paper grid lines (`.green.grid-lines`);
+- The landing page features a pixel-art coastline. Its sprites in `static/img/coast/`
+  use a 576 × 154 desktop panorama and a 340 × 154 mobile panorama.
+- Interior page headers are full-bleed flag green on graph-paper grid lines (`.green.grid-lines`);
   tinted sections use the same grid, faintly.
 - No cream backgrounds, no italic or underlined words for emphasis, no handwriting fonts.
 - Craft comes from real objects: photo prints with white borders, die-cut stickers,
@@ -53,7 +55,9 @@ All of it is switched off under `prefers-reduced-motion`.
 | `use:reveal={i}` | fades and slides an element in once, staggered by `i` |
 | `use:scrollProgress` | writes `--p` (0 → 1) as the element crosses the viewport; CSS does the rest |
 | `use:tilt={deg}` | pointer-driven 3D tilt via `--rx` / `--ry` |
-| `IrelandMap` | square-pixel map; pixels near the cursor (or a tap) glow and grow, then fade back on a spring |
+| `Coast` | the sky follows the pointer, the sun and lighthouse toggle night, and the balloon opens the album |
+| `Album` | photo prints open a full-size gallery with arrow-key and swipe navigation |
+| `IrelandMap` | spring-animated pixels; in linked mode the town labels and join links highlight each other |
 | `ScrollText` | words light up one after another while scrolling |
 | `PhotoRail` | two rows of photo prints on a 3D plane that slide and flatten with scroll |
 | `Cta` | a stack of photo prints that fans out as it scrolls in |

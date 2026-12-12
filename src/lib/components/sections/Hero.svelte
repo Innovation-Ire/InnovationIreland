@@ -1,266 +1,231 @@
 <script lang="ts">
+	import Arrow from '../Arrow.svelte';
 	import Button from '../Button.svelte';
-	import IrelandMap from '../IrelandMap.svelte';
-	import Sticker from '../Sticker.svelte';
-	import { links, proof } from '$lib/data/site';
-	import { upcomingEvents } from '$lib/data/events';
+	import { tilt } from '$lib/motion';
+	import Coast from './Coast.svelte';
+	import { links, memberCount } from '$lib/data/site';
+	import { communities } from '$lib/data/communities';
 
-	const next = upcomingEvents[0];
+	let { openAlbum }: { openAlbum: () => void } = $props();
+	let night = $state(false);
 </script>
 
-<section class="hero green grid-lines">
-	<div class="wrap copy">
-		<h1>Ireland's community for young people who build.</h1>
-
-		<p class="intro">
-			Meet other young people, work on projects, go to hackathons or start something of your own.
+<section class="hero" use:tilt={8} class:night-sky={night} aria-labelledby="intro">
+	<div class="copy">
+		<h1 id="intro">Ireland’s home for<br /><span>young builders.</span></h1>
+		<p>
+			Build projects, make friends and take part in hackathons
+			with our free, youth-led community across Ireland.
 		</p>
-
 		<div class="actions">
-			<Button href={links.join} size="lg" variant="secondary">Join Innovation Ireland</Button>
-			<Button href={links.startCommunity} size="lg" variant="outline">Start a community</Button>
+			<Button href={links.join} size="lg">Join the community <Arrow /></Button>
+			<Button href="/events" size="lg" variant="outline">
+				<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<rect x="3" y="5" width="18" height="16" rx="3" />
+					<path d="M7.5 3v4m9-4v4M3 10h18M8 14h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1" />
+				</svg>
+				Explore events
+			</Button>
 		</div>
-
-		{#if next}
-			<p class="next">
-				<span class="pip" aria-hidden="true"></span>
-				Next event: <a href="/events">{next.name}</a>, {next.when}
-			</p>
-		{/if}
+		<a class="members" href="#communities">
+			<span class="faces" aria-hidden="true">
+				{#each [0, 1, 2, 3] as index}
+					<span style:background-position-x="{index * 100 / 3}%"></span>
+				{/each}
+			</span>
+			<span><strong>{memberCount}</strong> members across <strong>{communities.length}</strong> communities</span>
+		</a>
 	</div>
-
-	<div class="stage">
-		<IrelandMap />
-		<span class="st s1"><Sticker shape="circle" rotate={-12}>Free to join</Sticker></span>
-		<span class="st s2"><Sticker color="#fff" rotate={6}>Est. Headford, Co. Galway</Sticker></span>
-		<span class="st s3"><Sticker color="#ffd23f" rotate={-5} shape="rect">Run by young people</Sticker></span>
-	</div>
+	<Coast bind:night {openAlbum} />
 </section>
-
-<div class="wrap">
-	<ul class="stats">
-		{#each proof as item (item.label)}
-			<li>
-				<strong>{item.figure}</strong>
-				<span>{item.label}</span>
-			</li>
-		{/each}
-	</ul>
-</div>
 
 <style>
 	.hero {
+		--sky: #a3ddff;
+		--horizon: #e0f9ff;
+		--accent: #008548;
+		--title: #09271e;
+		--copy: #23403b;
 		position: relative;
-		display: flex;
-		align-items: center;
-		min-height: min(100svh, 920px);
-		padding-top: 68px;
+		isolation: isolate;
+		text-align: center;
+		background: linear-gradient(180deg, var(--sky), var(--horizon) 80%);
 		overflow: hidden;
+	}
+
+	.night-sky {
+		--sky: #061936;
+		--horizon: #416291;
+		--accent: #73eea4;
+		--title: #fff;
+		--copy: #edfaff;
 	}
 
 	.copy {
 		position: relative;
-		z-index: 2;
-		padding-block: clamp(3rem, 8vw, 6rem);
+		padding: clamp(8.3rem, 10vw, 11rem) 1rem clamp(10rem, 16vw, 18rem);
+		color: var(--copy);
 		pointer-events: none;
 	}
 
-	.copy > * {
-		max-width: min(36rem, 48%);
+	h1, p {
 		pointer-events: auto;
 	}
 
 	h1 {
-		font-size: clamp(2.6rem, 1.4rem + 4.2vw, 5.4rem);
-		margin-bottom: 1.75rem;
-		animation: up 0.9s var(--ease) both;
+		width: fit-content;
+		margin-inline: auto;
+		color: var(--title);
+		font-size: clamp(2rem, 7.1vw, 7.35rem);
+		font-weight: 850;
+		letter-spacing: -0.065em;
+		line-height: 0.98;
 	}
 
-	.intro {
-		font-size: var(--fs-lg);
-		color: rgba(255, 255, 255, 0.88);
-		max-width: 40ch;
-		margin-bottom: 2rem;
-		animation: up 0.9s var(--ease) 0.1s both;
+	h1 span {
+		color: var(--accent);
+	}
+
+	p {
+		margin: 1.75rem auto 1.9rem;
+		max-width: 53ch;
+		font-size: clamp(1.1rem, 1.44vw, 1.375rem);
+		line-height: 1.45;
+		font-weight: 500;
+		letter-spacing: -0.022em;
+		text-wrap: balance;
+	}
+
+	.actions,
+	.members,
+	.faces {
+		display: flex;
+		align-items: center;
+		justify-content: center;
 	}
 
 	.actions {
-		display: flex;
-		flex-wrap: wrap;
+		gap: 1rem;
+	}
+
+	.actions :global(.btn) {
+		pointer-events: auto;
+		--lift: 4px;
+		gap: 0.7rem;
+		font-size: 1.04rem;
+		letter-spacing: -0.02em;
+		height: 3.35rem;
+		border-radius: 13px;
+	}
+
+	.actions :global(.primary) {
+		--edge: #005533;
+	}
+
+	.actions :global(.outline) {
+		--ink: #133628;
+		--edge: #133628;
+	}
+
+	.members {
+		pointer-events: auto;
+		margin: 1.45rem auto 0;
+		width: fit-content;
 		gap: 0.75rem;
-		animation: up 0.9s var(--ease) 0.18s both;
-	}
-
-	.next {
-		margin: 2rem 0 0;
-		font-size: 0.95rem;
-		color: rgba(255, 255, 255, 0.85);
-		animation: up 0.9s var(--ease) 0.26s both;
-	}
-
-	.pip {
-		display: inline-block;
-		width: 9px;
-		height: 9px;
-		margin-right: 0.5rem;
-		background: #ffd23f;
-		animation: blink 1.6s steps(2, jump-none) infinite;
-	}
-
-	.next a {
-		color: #fff;
-		font-weight: 700;
+		font-size: 0.92rem;
+		font-weight: 500;
+		letter-spacing: -0.02em;
 		text-decoration: none;
 	}
 
-	.next a:hover {
-		text-decoration: underline;
-	}
-
-	/* the map takes the right side of the hero and runs off its edge */
-	.stage {
-		position: absolute;
-		top: 68px;
-		right: max(-4vw, -60px);
-		bottom: 0;
-		width: 58%;
-		animation: fade 1s var(--ease) both;
-	}
-
-	.st {
-		position: absolute;
-		z-index: 1;
-		animation: stick 0.7s cubic-bezier(0.34, 1.6, 0.5, 1) both;
-	}
-
-	.s1 {
-		top: 40%;
-		right: 9%;
-		animation-delay: 1.1s;
-	}
-
-	.s3 {
-		top: 9%;
-		left: 10%;
-		animation-delay: 1.25s;
-	}
-
-	.s2 {
-		right: 12%;
-		bottom: 7%;
-		animation-delay: 1.4s;
-	}
-
-	.stats {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 1.5rem;
-		padding-block: clamp(1.75rem, 4vw, 2.5rem);
-		border-bottom: 1px solid var(--line);
-	}
-
-	.stats li {
-		display: flex;
-		flex-direction: column;
-		gap: 0.2rem;
-	}
-
-	strong {
-		font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.4rem);
+	.members strong {
+		color: var(--title);
 		font-weight: 800;
-		letter-spacing: -0.035em;
-		line-height: 1.1;
 	}
 
-	.stats span {
-		color: var(--ink-3);
-		font-size: 0.95rem;
+	.faces span {
+		width: 2.1rem;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: #fff url('/img/members.webp') 0 center / 400% 100%;
+		border: 2px solid #fff;
+		box-shadow: 0 2px 2px #142e451f;
+		transition: transform 0.3s var(--ease);
 	}
 
-	@keyframes up {
-		from {
-			opacity: 0;
-			translate: 0 0.5em;
-		}
+	.faces span + span {
+		margin-left: -0.52rem;
 	}
 
-	@keyframes fade {
-		from {
-			opacity: 0;
-		}
+	.members:hover .faces span:nth-child(odd) {
+		transform: translateY(-4px);
 	}
 
-	@keyframes stick {
-		from {
-			opacity: 0;
-			scale: 1.4;
-		}
-	}
-
-	@keyframes blink {
-		50% {
-			opacity: 0.2;
-		}
-	}
-
-	/* phones and small tablets: copy first, then the map full-width underneath */
 	@media (max-width: 900px) {
-		.hero {
-			flex-direction: column;
-			align-items: stretch;
-			min-height: 0;
+		h1 {
+			font-size: 8.25vw;
 		}
 
-		.copy {
-			padding-block: 2.5rem 0;
-		}
-
-		.copy > * {
-			max-width: none;
-		}
-
-		.stage {
-			position: relative;
-			top: auto;
-			right: auto;
-			width: 100%;
-			height: min(125vw, 620px);
-		}
-
-		.s1 {
-			top: 34%;
-			right: 4%;
-		}
-
-		.s3 {
-			top: 4%;
-			left: 5%;
-		}
-
-		.s2 {
-			right: 6%;
-			bottom: 5%;
-		}
-
-		.stats {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 1.25rem 1rem;
+		p {
+			max-width: min(49ch, 74vw);
 		}
 	}
 
-	@media (max-width: 520px) {
+	@media (max-width: 680px) {
+		.copy {
+			padding: 8.3rem 0.8rem max(13rem, 61vw);
+		}
+
+		h1 {
+			font-size: 11.1vw;
+			line-height: 1.02;
+			letter-spacing: -0.065em;
+		}
+
+		p {
+			font-size: 1rem;
+			margin: 1.25rem auto 1.5rem;
+			max-width: min(92%, 37ch);
+		}
+
 		.actions {
-			flex-direction: column;
-			align-items: stretch;
+			gap: 0.6rem;
 		}
 
-		.stage :global(.sticker) {
-			font-size: 0.8rem;
+		.actions :global(.btn) {
+			gap: 0.4rem;
+			font-size: clamp(0.8rem, 3.6vw, 1rem);
+			padding: 0 3vw;
+			height: 2.9rem;
+			border-radius: 11px;
 		}
 
-		.stage :global(.sticker.circle) {
-			width: 5.25rem;
-			height: 5.25rem;
+		.actions :global(svg) {
+			width: 1.1rem;
+		}
+
+		.members {
+			font-size: clamp(0.75rem, 3.15vw, 0.9rem);
+			margin-top: 1.4rem;
+			gap: 0.55rem;
+		}
+
+		.faces span {
+			width: 1.8rem;
+		}
+	}
+
+	@media (max-width: 370px) {
+		.faces span {
+			width: 1.55rem;
+		}
+
+		.members {
+			gap: 0.35rem;
+		}
+
+		.actions :global(svg) {
+			display: none;
 		}
 	}
 </style>

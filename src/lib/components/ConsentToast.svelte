@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import Button from './Button.svelte';
 	import { getConsent, setConsent } from '$lib/analytics';
 
@@ -7,11 +8,15 @@
 	let visible = $state(false);
 
 	$effect(() => {
-		const timer = setTimeout(() => (visible = getConsent() === null), 1200);
+		const prompt = () => (visible = getConsent() === null);
+		const onHome = page.url.pathname === '/' && window.scrollY === 0;
+		const timer = onHome ? undefined : setTimeout(prompt, 1200);
+		if (onHome) window.addEventListener('scroll', prompt, { once: true });
 		const reopen = () => (visible = true);
 		window.addEventListener('ii:consent-open', reopen);
 		return () => {
 			clearTimeout(timer);
+			window.removeEventListener('scroll', prompt);
 			window.removeEventListener('ii:consent-open', reopen);
 		};
 	});
@@ -25,8 +30,7 @@
 {#if visible}
 	<div class="toast dark" role="region" aria-label="Analytics preference">
 		<p>
-			<strong>Can we use analytics cookies?</strong>
-			They help us understand which pages people visit.
+			Allow analytics cookies to help us improve the site?
 			<a href="/privacy">Privacy</a>
 		</p>
 		<div class="actions">
@@ -45,12 +49,13 @@
 		display: flex;
 		align-items: center;
 		gap: 0.9rem;
-		max-width: min(34rem, calc(100vw - 2rem));
+		max-width: min(29rem, calc(100vw - 2rem));
 		padding: 0.75rem 0.75rem 0.75rem 1rem;
 		background: var(--ink);
 		color: var(--on-dark);
 		border-radius: 16px;
 		box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.35);
+		font-family: var(--display);
 		font-size: 0.85rem;
 		animation: rise 0.5s var(--ease) both;
 	}
@@ -73,12 +78,13 @@
 
 	@media (max-width: 520px) {
 		.toast {
-			right: 0.75rem;
+			right: auto;
 			left: 0.75rem;
 			bottom: 0.75rem;
-			max-width: none;
+			max-width: min(20rem, calc(100vw - 1.5rem));
 			flex-direction: column;
 			align-items: stretch;
+			gap: 0.5rem;
 		}
 
 		.actions {

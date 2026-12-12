@@ -73,9 +73,10 @@ export const scrollProgress: Action<HTMLElement> = (node) => {
 
 /** Pointer-driven 3D tilt. Sets `--rx`/`--ry` in degrees; the element's CSS applies them. */
 export const tilt: Action<HTMLElement, number | undefined> = (node, max = 8) => {
-	if (reducedMotion() || !window.matchMedia('(hover: hover)').matches) return;
+	if (reducedMotion()) return;
 
 	function move(e: PointerEvent) {
+		if (e.pointerType !== 'mouse') return;
 		const r = node.getBoundingClientRect();
 		const x = (e.clientX - r.left) / r.width - 0.5;
 		const y = (e.clientY - r.top) / r.height - 0.5;
@@ -88,6 +89,8 @@ export const tilt: Action<HTMLElement, number | undefined> = (node, max = 8) => 
 	function leave() {
 		node.style.setProperty('--rx', '0deg');
 		node.style.setProperty('--ry', '0deg');
+		node.style.removeProperty('--mx');
+		node.style.removeProperty('--my');
 	}
 
 	node.addEventListener('pointermove', move);

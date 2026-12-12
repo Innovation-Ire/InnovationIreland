@@ -1,19 +1,34 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { afterNavigate } from '$app/navigation';
+	import Arrow from './Arrow.svelte';
 	import Button from './Button.svelte';
 	import { nav, links } from '$lib/data/site';
 
 	let open = $state(false);
-	$effect(() => {
-		page.url.pathname;
+	let y = $state(0);
+	let toggle: HTMLButtonElement;
+	const home = $derived(page.url.pathname === '/');
+
+	afterNavigate(() => {
 		open = false;
 	});
 </script>
 
-<header class="nav">
+<svelte:window
+	bind:scrollY={y}
+	onkeydown={(e) => {
+		if (open && e.key === 'Escape') {
+			open = false;
+			toggle.focus();
+		}
+	}}
+/>
+
+<header class="nav" class:home class:clear={home && y < 20 && !open}>
 	<div class="wrap bar">
 		<a class="brand" href="/">
-			<enhanced:img src="$lib/assets/brand/mark.png?w=84;56;28" sizes="28px" alt="" />
+			<img src="/img/clover.svg" alt="" width="36" height="36" />
 			<span>Innovation Ireland</span>
 		</a>
 
@@ -26,13 +41,19 @@
 		</nav>
 
 		<div class="cta">
-			<a class="donate" href={links.donate}>Donate</a>
-			<Button href={links.join} size="sm">Join us</Button>
+			<a class="donate" href={links.donate}>
+				<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+					<path d="M20 5a5.4 5.4 0 0 0-8 1 5.4 5.4 0 0 0-8-1c-2.5 2.6-2.4 6 .1 8.5L12 21l7.9-7.5C22.4 11 22.5 7.6 20 5Z"/>
+				</svg>
+				Donate
+			</a>
+			<Button href={links.join} size="md">Join us <Arrow /></Button>
 		</div>
 
 		<button
 			type="button"
 			class="burger"
+			bind:this={toggle}
 			aria-expanded={open}
 			aria-controls="mobile-nav"
 			aria-label={open ? 'Close menu' : 'Open menu'}
@@ -62,14 +83,33 @@
 		inset: 0 0 auto;
 		z-index: 50;
 		background: #fff;
+		--green: #00834a;
+		--ink: #08281f;
+		--sans: var(--display);
 		color: var(--ink);
+		font-family: var(--sans);
+		transition: background-color 0.25s, border-color 0.25s;
 		border-bottom: 1px solid var(--line);
+	}
+
+	.clear {
+		background: transparent;
+		border-color: transparent;
+	}
+
+	:global(body:has(.night-sky)) .clear {
+		--ink: #fff;
+		--green-ink: #73eea4;
+	}
+
+	.home .bar {
+		height: clamp(76px, 6.5vw, 96px);
 	}
 
 	.bar {
 		display: flex;
 		align-items: center;
-		gap: 2rem;
+		justify-content: space-between;
 		height: 68px;
 	}
 
@@ -78,36 +118,29 @@
 		align-items: center;
 		gap: 0.6rem;
 		font-weight: 800;
-		font-size: 1.05rem;
-		letter-spacing: -0.03em;
+		font-size: 1.26rem;
+		letter-spacing: -0.055em;
 		text-decoration: none;
 		white-space: nowrap;
 	}
 
 	.brand :global(img) {
-		width: 28px;
-		height: 28px;
-		object-fit: contain;
-		border-radius: 7px;
+		width: 34px;
+		height: 34px;
 	}
 
 	.links {
 		display: flex;
-		gap: 0.25rem;
-		margin-left: auto;
+		gap: clamp(0rem, 0.9vw, 1rem);
 	}
 
 	.links a {
-		padding: 0.45rem 0.75rem;
+		padding: 0.45rem 0.6rem;
 		font-size: 0.95rem;
-		font-weight: 500;
+		font-weight: 650;
 		text-decoration: none;
-		color: var(--ink-2);
+		color: inherit;
 		transition: color 0.15s;
-	}
-
-	.links a:hover {
-		color: var(--ink);
 	}
 
 	.links a[aria-current='page'] {
@@ -118,18 +151,22 @@
 	.cta {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
+		gap: 1.6rem;
 	}
 
 	.donate {
+		display: flex;
+		gap: 0.4rem;
+		align-items: center;
 		font-size: 0.95rem;
-		font-weight: 500;
+		font-weight: 650;
 		text-decoration: none;
-		color: var(--ink-2);
+		color: inherit;
 	}
 
-	.donate:hover {
-		color: var(--ink);
+	.donate:hover,
+	.links a:hover {
+		color: var(--green-ink);
 	}
 
 	.burger {
@@ -176,7 +213,21 @@
 		display: none;
 	}
 
-	@media (max-width: 920px) {
+	.cta :global(.btn) {
+		--edge: #00592f;
+		--lift: 3px;
+		border-radius: 11px;
+	}
+
+	@media (max-width: 1010px) {
+		.brand {
+			font-size: 1.1rem;
+		}
+
+		.home .bar {
+			height: 68px;
+		}
+
 		.links,
 		.cta {
 			display: none;
@@ -195,12 +246,18 @@
 		}
 
 		.panel.open {
+			max-height: calc(100dvh - 68px);
+			overflow: auto;
 			grid-template-rows: 1fr;
 			border-top: 1px solid var(--line);
 		}
 
 		.panel > .wrap {
 			overflow: hidden;
+		}
+
+		.panel.open > .wrap {
+			overflow-y: auto;
 		}
 
 		.panel a:not(:global(.btn)) {

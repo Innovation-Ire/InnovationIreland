@@ -42,12 +42,7 @@ export const links = {
 	contactEmail
 };
 
-export const proof = [
-	{ figure: '100+', label: 'Young builders' },
-	{ figure: '4', label: 'Local communities' },
-	{ figure: 'National', label: 'Hackathons' },
-	{ figure: '100%', label: 'Nonprofit' }
-];
+export const memberCount = '100+';
 
 export const timeline = [
 	{ step: 'Robotics team shut down', note: '' },
