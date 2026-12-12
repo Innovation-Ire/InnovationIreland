@@ -5,20 +5,33 @@
 	import { tilt } from '$lib/motion';
 
 	const prints = [
-		{ photo: photos.teamAtLaptop, caption: 'It works!', angle: -5 },
-		{ photo: photos.futurehackRoom, caption: 'Ideas at FutureHack', angle: 3 },
-		{ photo: photos.stripeYoungScientist, caption: 'Stripe Young Scientist', angle: -2 },
-		{ photo: photos.vexCompetition, caption: 'VEX Robotics', angle: 4 },
-		{ photo: photos.futurehackGroup, caption: 'The FutureHack crew', angle: -3 },
-		{ photo: photos.galwayOpeningDay, caption: 'Opening day in Galway', angle: 5 }
+		{ photo: photos.stripeYoungScientist, caption: 'Stripe Young Scientist' },
+		{ photo: photos.futurehackRoom, caption: 'Ideas at FutureHack' },
+		{ photo: photos.teamAtLaptop, caption: 'It works!' },
+		{ photo: photos.futurehackGroup, caption: 'The FutureHack crew' },
+		{ photo: photos.vexCompetition, caption: 'VEX Robotics' },
+		{ photo: photos.galwayOpeningDay, caption: 'Opening day in Galway' },
+		{ photo: photos.dayOneHeadford, caption: 'Day one in Headford' },
+		{ photo: photos.nightBuildRoom, caption: 'Late night build' },
+		{ photo: photos.futurehackJudges, caption: 'Judging at FutureHack' },
+		{ photo: photos.vexSecondPlace, caption: 'Second place at VEX Robotics' },
+		{ photo: photos.hackclubHackathon, caption: 'Hack Club hackathon' },
+		{ photo: photos.galwayClubEvening, caption: 'Galway club evening' }
 	];
+
+	let visible = $state([0, 1, 2, 3]);
+
+	function shuffle() {
+		const pool = prints.map((_, i) => i).filter((i) => !visible.includes(i));
+		visible = visible.map(() => pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+	}
 
 	let viewer: HTMLDialogElement;
 	let active = $state(0);
 	let current = $derived(prints[active]);
 	let startX = 0;
 
-	export function open(index = 0) {
+	function open(index: number) {
 		active = index;
 		viewer.showModal();
 	}
@@ -41,21 +54,30 @@
 
 <svelte:window onkeydown={onKey} />
 
-<section aria-label="Community photo album" class="prints">
-	{#each prints as print, i (print.caption)}
-		<button
-			type="button"
-			class="print"
-			use:tilt={12}
-			aria-haspopup="dialog"
-			aria-label="View photo: {print.caption}"
-			style:--angle="{print.angle}deg"
-			onclick={() => open(i)}
-		>
-			<Photo photo={print.photo} sizes="(max-width: 760px) 60vw, 20vw" />
-			<span>{print.caption}</span>
-		</button>
-	{/each}
+<section aria-label="Community photo album" class="album">
+	<div class="prints">
+		{#each visible as index, slot (slot)}
+			{@const print = prints[index]}
+			<button
+				type="button"
+				class="print"
+				use:tilt={12}
+				aria-haspopup="dialog"
+				aria-label="View photo: {print.caption}"
+				onclick={() => open(index)}
+			>
+				{#key index}
+					<Photo photo={print.photo} sizes="(max-width: 900px) 36vw, (max-width: 1680px) 23vw, 380px" />
+				{/key}
+			</button>
+		{/each}
+	</div>
+	<button type="button" class="shuffle" onclick={shuffle}>
+		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M3 5h2c5 0 9 14 14 14h2m-3-3 3 3-3 3M3 19h2c5 0 9-14 14-14h2m-3-3 3 3-3 3" />
+		</svg>
+		Shuffle photos
+	</button>
 </section>
 
 <dialog
@@ -90,58 +112,110 @@
 </dialog>
 
 <style>
-	.prints {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 3rem 0 3.5rem;
-		overflow: clip;
-	}
-
 	button {
-		background: white;
-		border: none;
-		cursor: pointer;
+		border: 0;
 		padding: 0;
+		background: white;
+		cursor: pointer;
 	}
 
 	.print {
-		position: relative;
-		flex: 0 0 min(19vw, 24rem);
-		padding: clamp(0.45rem, 0.66vw, 0.9rem);
+		position: absolute;
+		width: 20%;
+		padding: clamp(0.5rem, 0.7vw, 0.8rem);
 		rotate: var(--angle);
-		border-radius: 4px;
-		box-shadow: 0 6px 20px #0b332927, 0 0 0 1px #09271e15;
+		border-radius: 3px;
+		box-shadow: 0 1px 4px #16291926, 0 12px 24px -8px #122c222b;
 		transition: rotate 0.35s var(--ease), transform 0.35s var(--ease);
 		cursor: zoom-in;
 	}
 
-	.print + .print {
-		margin-left: min(-1.8vw, -0.5rem);
-	}
-
-	.print:nth-child(odd) {
-		top: -0.5rem;
-	}
-
-	.print:is(:hover, :focus-visible) {
+	.print::before {
+		content: '';
+		position: absolute;
 		z-index: 1;
-		rotate: 0deg;
-		transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-0.7rem) scale(1.07);
+		width: 38%;
+		height: 14%;
+		top: -6%;
+		left: 31%;
+		rotate: var(--slant);
+		background: var(--tape);
+		clip-path: polygon(0 0, 100% 0, 99% 17%, 100% 25%, 98% 48%, 100% 64%, 99% 82%, 100% 100%, 0 100%, 1% 81%, 0 70%, 2% 53%, 0 36%, 1% 22%);
+	}
+
+	.print:nth-child(1) {
+		--angle: -10deg;
+		--slant: 4deg;
+		--tape: #ffe574ca;
+		top: 12%;
+		left: 2%;
+	}
+
+	.print:nth-child(2) {
+		--angle: 7deg;
+		--slant: -12deg;
+		--tape: #94dabaad;
+		bottom: 12%;
+		left: 6%;
+		width: 21.5%;
+	}
+
+	.print:nth-child(3) {
+		--angle: 9deg;
+		--slant: -4deg;
+		--tape: #9cd4f0bd;
+		top: 12%;
+		right: 2%;
+	}
+
+	.print:nth-child(4) {
+		--angle: -6deg;
+		--slant: 11deg;
+		--tape: #ffb47bb8;
+		bottom: 11%;
+		right: 5%;
+		width: 22%;
 	}
 
 	.print :global(img) {
 		width: 100%;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
+		animation: develop 0.35s var(--ease);
 	}
 
-	.print span {
-		display: block;
-		margin-top: 0.55rem;
-		font-size: clamp(0.72rem, 1.05vw, 1rem);
+	@keyframes develop {
+		from { opacity: 0.3; }
+	}
+
+	.print:is(:hover, :focus-visible) {
+		z-index: 2;
+		rotate: 0deg;
+		transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.06);
+	}
+
+	.shuffle {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: 1.8rem;
+		padding: 0.65rem;
+		background: transparent;
+		color: var(--ink-2);
+		font-size: 0.9rem;
 		font-weight: 650;
-		letter-spacing: -0.025em;
+	}
+
+	.shuffle:hover {
+		color: var(--green-ink);
+	}
+
+	.shuffle svg {
+		transition: rotate 0.35s var(--ease);
+	}
+
+	.shuffle:hover svg {
+		rotate: -15deg;
 	}
 
 	:global(html:has(dialog[open])) {
@@ -228,18 +302,46 @@
 		margin-top: 0.25rem;
 	}
 
-	@media (max-width: 760px) {
-		.prints {
-			overflow-x: auto;
-			scroll-snap-type: x proximity;
-			justify-content: start;
-			padding: 2rem 1.25rem 2.75rem;
-			scroll-padding: 1.25rem;
+	@media (min-width: 901px) and (max-width: 1100px) {
+		.print:nth-child(2) {
+			left: 3%;
 		}
 
-		.print {
-			flex-basis: min(56vw, 15rem);
-			scroll-snap-align: start;
+		.print:nth-child(4) {
+			right: 3%;
+		}
+	}
+
+	@media (max-width: 900px) {
+		.prints {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: clamp(2.8rem, 8vw, 4.5rem) 0 0.5rem;
+		}
+
+		.prints .print {
+			position: relative;
+			inset: auto;
+			flex: none;
+			width: min(34vw, 14rem);
+			padding: clamp(0.32rem, 1vw, 0.55rem);
+		}
+
+		.print + .print {
+			margin-left: -7vw;
+		}
+
+		.print:first-child :global(img) {
+			object-position: left;
+		}
+
+		.print:nth-child(odd) {
+			top: -0.6rem;
+		}
+
+		.shuffle {
+			margin-top: 1rem;
 		}
 	}
 </style>
